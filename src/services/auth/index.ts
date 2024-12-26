@@ -23,6 +23,12 @@ class AuthService {
 
     const user = await this.findUserByUsername(username);
 
+    // Verify the password
+    const isPasswordValid = await this.verifyPassword(password, user.password);
+    if (!isPasswordValid) {
+      throw new Error("auth.errors.invalidPassword");
+    }
+
     // Expiration duration dynamically based on session type and user role
     const expiresIn = this.getExpirationDuration(user.role, sessionType);
 
@@ -80,6 +86,19 @@ class AuthService {
     Model<IAdmin> | Model<ITeacher> | Model<IStudent> | Model<IParent>
   > {
     return [AdminModel, TeacherModel, StudentModel, ParentModel];
+  }
+
+  // Example of verifyPassword function
+  private async verifyPassword(
+    inputPassword: string,
+    storedPasswordHash: string
+  ): Promise<boolean> {
+    if (inputPassword === storedPasswordHash) {
+      return true;
+    } else {
+      return false;
+    }
+    // return bcrypt.compare(inputPassword, storedPasswordHash);
   }
 }
 
