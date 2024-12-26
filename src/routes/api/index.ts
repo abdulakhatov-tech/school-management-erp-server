@@ -1,4 +1,4 @@
-// export { default as authRoutes } from "./auth";
+export { default as authRoutes } from "./auth";
 // export { default as roomRoutes } from "./room";
 // export { default as eventRoutes } from "./event";
 // export { default as groupRoutes } from "./group";
