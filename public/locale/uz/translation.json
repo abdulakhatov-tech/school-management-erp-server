@@ -1,0 +1,17 @@
+{
+    "auth": {
+      "success": {
+          "message": "Siz tizimga muvaffaqiyatli kirdingiz!"
+      },
+      "errors": {
+        "userNotFound": "Berilgan username bilan foydalanuvchi topilmadi!",
+        "invalidPassword": "Noto‘g‘ri parol!",
+        "jwtSecretMissing": "JWT_SECRET atrof-muhit o‘zgaruvchilarida aniqlanmagan!"
+      },
+      "validation": {
+        "username": "Foydalanuvchi nomi talab qilinadi!",
+        "password": "Parol talab qilinadi!"
+      }
+    }
+  }
+  

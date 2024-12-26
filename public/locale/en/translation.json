@@ -1,0 +1,16 @@
+{
+  "auth": {
+    "success": {
+        "message": "You have been logged in successfully!"
+    },
+    "errors": {
+      "userNotFound": "User with the provided username does not exist.",
+      "invalidPassword": "Invalid password.",
+      "jwtSecretMissing": "JWT_SECRET is not defined in the environment variables."
+    },
+    "validation": {
+      "username": "Username is required.",
+      "password": "Password is required."
+    }
+  }
+}
