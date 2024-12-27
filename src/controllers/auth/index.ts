@@ -17,7 +17,7 @@ export const signIn = async (
 
     res.status(200).json({
       success: true,
-      message: req.t("auth.success"),
+      message: req.t("auth.success.message"),
       data,
     });
   } catch (error) {
