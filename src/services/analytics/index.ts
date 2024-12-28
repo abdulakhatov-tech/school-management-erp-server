@@ -38,7 +38,7 @@ class AnalyticsService {
     } catch (error) {
       throw error instanceof Error
         ? error
-        : new Error("Failed to get analytics!");
+        : new Error("analytics.errors.failed_to_get_analytics");
     }
   }
 
@@ -83,7 +83,7 @@ class AnalyticsService {
     } catch (error) {
       throw error instanceof Error
         ? error
-        : new Error("Failed to get data count!");
+        : new Error("analytics.errors.failed_to_get_data_count");
     }
   }
 
@@ -91,16 +91,28 @@ class AnalyticsService {
     try {
       const parsedDate = new Date(date);
       if (isNaN(parsedDate.getTime())) {
-        throw new Error("Invalid date format.");
+        throw new Error("analytics.validation.invalid_date");
       }
 
       const startOfWeek = this.getStartOfWeek(date);
       const endOfWeek = new Date(startOfWeek);
       endOfWeek.setDate(startOfWeek.getDate() + 6); // End of the week (7 days after the start)
-  
+
       // Standardize dates to UTC for comparison
-      const startOfWeekUTC = new Date(Date.UTC(startOfWeek.getFullYear(), startOfWeek.getMonth(), startOfWeek.getDate()));
-      const endOfWeekUTC = new Date(Date.UTC(endOfWeek.getFullYear(), endOfWeek.getMonth(), endOfWeek.getDate()));
+      const startOfWeekUTC = new Date(
+        Date.UTC(
+          startOfWeek.getFullYear(),
+          startOfWeek.getMonth(),
+          startOfWeek.getDate()
+        )
+      );
+      const endOfWeekUTC = new Date(
+        Date.UTC(
+          endOfWeek.getFullYear(),
+          endOfWeek.getMonth(),
+          endOfWeek.getDate()
+        )
+      );
 
       const weeklyAttendance = await AttendanceModel.aggregate([
         {
@@ -145,8 +157,8 @@ class AnalyticsService {
       };
     } catch (error) {
       throw error instanceof Error
-        ? new Error(`Failed to get weekly attendance: ${error.message}`)
-        : new Error("Failed to get weekly attendance!");
+        ? error
+        : new Error("analytics.errors.failed_to_get_weekly_attendance");
     }
   }
 
@@ -242,8 +254,8 @@ class AnalyticsService {
     } catch (error) {
       console.error(error);
       throw error instanceof Error
-        ? new Error(`Failed to get finance chart data: ${error.message}`)
-        : new Error("Failed to get finance chart data!");
+        ? error
+        : new Error("analytics.errors.failed_to_get_finance_chart_data");
     }
   }
 

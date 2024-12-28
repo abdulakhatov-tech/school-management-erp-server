@@ -11,7 +11,7 @@ export const getAnalytics = async (
     const { date } = req.query;
 
     if (!date) {
-      throw new Error("Date query parameter is required");
+      throw new Error("analytics.validation.date");
     }
 
     const data = await AnalyticsService.getAnalytics(date as string);

@@ -1,4 +1,34 @@
 {
+  "admin": {
+    "errors": {
+      "failed_to_fetch_admins": "Failed to fetch admins!",
+      "failed_to_fetch_admin": "Failed to fetch admin!",
+      "failed_to_create_admin": "Failed to create admin!",
+      "failed_to_update_admin": "Failed to update!",
+      "failed_to_delete_admin": "Failed to delete!",
+      "admin_id_required": "Admin ID is required!",
+      "admin_not_found": "Admin not found!"
+    },
+    "success": {
+      "created": "Admin created successfully!",
+      "updated": "Admin updated successfully!",
+      "deleted": "Admin deleted successfully!"
+    }
+  },
+
+  "analytics": {
+    "errors": {
+      "failed_to_get_analytics": "Failed to get analytics!",
+      "failed_to_get_data_count": "Failed to get data count!",
+      "failed_to_get_weekly_attendance": "Failed to get weekly attendance!",
+      "failed_to_get_finance_chart_data": "Failed to get financial chart data!"
+    },
+    "validation": {
+      "date": "Date is required",
+      "invalid_date": "Invalid date format!"
+    }
+  },
+
   "auth": {
     "success": {
         "message": "You have been logged in successfully!"

@@ -1,17 +1,46 @@
 {
-    "auth": {
-      "success": {
-          "message": "Вы успешно вошли в систему!"
-      },
-      "errors": {
-        "userNotFound": "Пользователь с указанным именем пользователя не существует!",
-        "invalidPassword": "Неверный пароль!",
-        "jwtSecretMissing": "JWT_SECRET не определен в переменных окружения!"
-      },
-      "validation": {
-        "username": "Имя пользователя!",
-        "password": "Требуется пароль!"
-      }
+  "admin": {
+    "errors": {
+      "failed_to_fetch_admins": "Не удалось получить администраторов!",
+      "failed_to_fetch_admin": "Не удалось получить администратора!",
+      "failed_to_create_admin": "Не удалось создать администратора!",
+      "failed_to_update_admin": "Не удалось обновить!",
+      "failed_to_delete_admin": "Не удалось удалить!",
+      "admin_id_required": "Требуется ID администратора!",
+      "admin_not_found": "Администратор не найден!"
+    },
+    "success": {
+      "created": "Администратор успешно создан!",
+      "updated": "Администратор успешно обновлен!",
+      "deleted": "Администратор успешно удален!"
+    }
+  },
+
+  "analytics": {
+    "errors": {
+      "failed_to_get_analytics": "Не удалось получить аналитику!",
+      "failed_to_get_data_count": "Не удалось получить количество данных!",
+      "failed_to_get_weekly_attendance": "Не удалось получить еженедельную посещаемость!",
+      "failed_to_get_finance_chart_data": "Не удалось получить данные финансовой диаграммы!"
+    },
+    "validation": {
+      "date": "Дата обязательна",
+      "invalid_date": "Неверный формат даты!"
+    }
+  },
+
+  "auth": {
+    "success": {
+      "message": "Вы успешно вошли в систему!"
+    },
+    "errors": {
+      "userNotFound": "Пользователь с указанным именем пользователя не существует!",
+      "invalidPassword": "Неверный пароль!",
+      "jwtSecretMissing": "JWT_SECRET не определен в переменных окружения!"
+    },
+    "validation": {
+      "username": "Имя пользователя!",
+      "password": "Требуется пароль!"
     }
   }
-  
+}

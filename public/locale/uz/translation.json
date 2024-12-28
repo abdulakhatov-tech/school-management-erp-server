@@ -1,17 +1,46 @@
 {
-    "auth": {
-      "success": {
-          "message": "Siz tizimga muvaffaqiyatli kirdingiz!"
-      },
-      "errors": {
-        "userNotFound": "Berilgan username bilan foydalanuvchi topilmadi!",
-        "invalidPassword": "Noto‘g‘ri parol!",
-        "jwtSecretMissing": "JWT_SECRET atrof-muhit o‘zgaruvchilarida aniqlanmagan!"
-      },
-      "validation": {
-        "username": "Foydalanuvchi nomi talab qilinadi!",
-        "password": "Parol talab qilinadi!"
-      }
+  "admin": {
+    "errors": {
+      "failed_to_fetch_admins": "Administratorlarni olish muvaffaqiyatsiz tugadi!",
+      "failed_to_fetch_admin": "Administratorni olish muvaffaqiyatsiz tugadi!",
+      "failed_to_create_admin": "Administratorni yaratish muvaffaqiyatsiz tugadi!",
+      "failed_to_update_admin": "Yangilash muvaffaqiyatsiz tugadi!",
+      "failed_to_delete_admin": "O‘chirish muvaffaqiyatsiz tugadi!",
+      "admin_id_required": "Administrator ID talab qilinadi!",
+      "admin_not_found": "Administrator topilmadi!"
+    },
+    "success": {
+      "created": "Administrator muvaffaqiyatli yaratildi!",
+      "updated": "Administrator muvaffaqiyatli yangilandi!",
+      "deleted": "Administrator muvaffaqiyatli o‘chirildi!"
+    }
+  },
+
+  "analytics": {
+    "errors": {
+      "failed_to_get_analytics": "Analitikani olishda xatolik yuz berdi!",
+      "failed_to_get_data_count": "Ma'lumotlar sonini olishda xatolik yuz berdi!",
+      "failed_to_get_weekly_attendance": "Haftalik qatnashuvni olishda xatolik yuz berdi!",
+      "failed_to_get_finance_chart_data": "Moliyaviy diagramma ma'lumotlarini olishda xatolik yuz berdi!"
+    },
+    "validation": {
+      "date": "Sana kiritilishi kerak",
+      "invalid_date": "Noto'g'ri sana formati!"
+    }
+  },
+
+  "auth": {
+    "success": {
+      "message": "Siz tizimga muvaffaqiyatli kirdingiz!"
+    },
+    "errors": {
+      "userNotFound": "Berilgan username bilan foydalanuvchi topilmadi!",
+      "invalidPassword": "Noto‘g‘ri parol!",
+      "jwtSecretMissing": "JWT_SECRET atrof-muhit o‘zgaruvchilarida aniqlanmagan!"
+    },
+    "validation": {
+      "username": "Foydalanuvchi nomi talab qilinadi!",
+      "password": "Parol talab qilinadi!"
     }
   }
-  
+}
