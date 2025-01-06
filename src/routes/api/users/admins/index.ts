@@ -16,15 +16,35 @@ const router = Router();
 router.get("/", verifyToken, verifyRoles("admin", "super-admin"), getAllAdmins);
 
 // GET: get admin by id
-router.get("/:adminId", verifyToken, verifyRoles("admin"), getAdminById);
+router.get(
+  "/:adminId",
+  verifyToken,
+  verifyRoles("admin", "super-admin"),
+  getAdminById
+);
 
 // POST: create admin
-router.post("/create", verifyToken, verifyRoles("admin"), createAdmin);
+router.post(
+  "/create",
+  verifyToken,
+  verifyRoles("super-admin"),
+  createAdmin
+);
 
 // PUT: update admin by id
-router.put("/:adminId", verifyToken, verifyRoles("admin"), updateAdminById);
+router.put(
+  "/:adminId",
+  verifyToken,
+  verifyRoles("admin", "super-admin"),
+  updateAdminById
+);
 
 // DELETE: delete admin by id
-router.delete("/:adminId", verifyToken, verifyRoles("admin"), deleteAdminById);
+router.delete(
+  "/:adminId",
+  verifyToken,
+  verifyRoles("super-admin"),
+  deleteAdminById
+);
 
 export default router;

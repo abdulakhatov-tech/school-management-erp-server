@@ -1,7 +1,7 @@
 import { TMeta } from "../../../interfaces/meta";
 import { IAdmin } from "../../../interfaces/user";
 import { AdminModel } from "../../../models/user";
-import { QueryParamsPropsI } from "./interface";
+import { CreatePropsI, QueryParamsPropsI } from "./interface";
 
 class AdminsService {
   // Get all admins with pagination, search, and status filtering
@@ -54,6 +54,97 @@ class AdminsService {
       };
     } catch (error) {
       throw new Error("admin.errors.failed_to_fetch_admins");
+    }
+  }
+
+  // Get admin by ID
+  public async getById(adminId: string): Promise<IAdmin> {
+    try {
+      if (!adminId) {
+        throw new Error("admin.errors.admin_id_required");
+      }
+
+      const admin = await AdminModel.findById(adminId).exec();
+
+      if (!admin) {
+        throw new Error("admin.errors.admin_not_found");
+      }
+
+      return admin;
+    } catch (error) {
+      throw error instanceof Error
+        ? error
+        : new Error("admin.errors.failed_to_fetch_admin");
+    }
+  }
+
+  // Create a new admin
+  public async create(body: CreatePropsI): Promise<IAdmin> {
+    try {
+      // Check if username already exists
+      const existingUser = await AdminModel.findOne({
+        username: body.username,
+      });
+
+      if (existingUser) {
+        throw new Error("users.errors.usernameAlreadyExists");
+      }
+
+      // Create admin
+      const admin = await AdminModel.create(body);
+
+      return admin;
+    } catch (error) {
+      throw error instanceof Error
+        ? error
+        : new Error("admin.errors.failed_to_create_admin");
+    }
+  }
+
+  // Update admin by ID
+  public async updateById(
+    adminId: string,
+    body: CreatePropsI
+  ): Promise<IAdmin> {
+    try {
+      if (!adminId) {
+        throw new Error("admin.errors.admin_id_required");
+      }
+
+      const updatedAdmin = await AdminModel.findByIdAndUpdate(
+        adminId,
+        { $set: body },
+        { new: true }
+      ).exec();
+
+      if (!updatedAdmin) {
+        throw new Error("admin.errors.admin_not_found");
+      }
+
+      return updatedAdmin;
+    } catch (error) {
+      throw error instanceof Error
+        ? error
+        : new Error("admin.errors.failed_to_update_admin");
+    }
+  }
+
+  // Delete admin by ID
+  public async deleteById(adminId: string): Promise<void> {
+    try {
+      if (!adminId) {
+        throw new Error("admin.errors.admin_id_required");
+      }
+
+      const deletedAdmin = await AdminModel.findByIdAndDelete(adminId).exec();
+
+      if (!deletedAdmin) {
+        throw new Error("admin.errors.admin_not_found");
+      }
+    } catch (error) {
+      throw error instanceof Error
+        ? error
+        : new Error("admin.errors.failed_to_delete_admin");
     }
   }
 }

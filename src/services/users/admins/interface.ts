@@ -14,4 +14,5 @@ export interface CreatePropsI {
   birthday: string;
   address: string;
   profilePhoto: string;
+  email?: string;
 }

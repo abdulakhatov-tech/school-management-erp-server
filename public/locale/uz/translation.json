@@ -1,4 +1,28 @@
 {
+  "users": {
+    "errors": {
+      "usernameAlreadyExists": "Foydalanuvchi nomi allaqachon mavjud"
+    },
+    "validation": {
+      "username": "Foydalanuvchi nomi kiritilishi shart",
+      "password": "Parol kiritilishi shart",
+      "fullName": "To'liq ism kiritilishi shart",
+      "phoneNumber": "Telefon raqami kiritilishi shart",
+      "gender": "Jins kiritilishi shart",
+      "birthday": "Tug'ilgan sana kiritilishi shart",
+      "address": "Manzil kiritilishi shart",
+      "profilePhoto": "Profil rasmi kiritilishi shart",
+      "invalid_profilePhoto_url": "Noto‘g‘ri profil rasmi URL",
+      "subjects": "Fanlar talab qilinadi",
+      "groups": "Guruhlar talab qilinadi",
+      "parent": "Ota-ona talab qilinadi",
+      "group": "Guruh talab qilinadi",
+      "children": "Bolalar talab qilinadi",
+      "invalid_email": "Noto‘g‘ri elektron pochta manzili",
+      "status": "Holat majburiy"
+    }
+  },
+
   "admin": {
     "errors": {
       "failed_to_fetch_admins": "Administratorlarni olish muvaffaqiyatsiz tugadi!",
@@ -13,6 +37,21 @@
       "created": "Administrator muvaffaqiyatli yaratildi!",
       "updated": "Administrator muvaffaqiyatli yangilandi!",
       "deleted": "Administrator muvaffaqiyatli o‘chirildi!"
+    }
+  },
+
+  "upload": {
+    "success": {
+      "successMessage": "Fayl muvaffaqiyatli yuklandi.",
+      "successMessages": "Fayllar muvaffaqiyatli yuklandi."
+    },
+    "errors": {
+      "fileSizeLimitExceeded": "Fayl hajmi chegarasidan oshib ketdi.",
+      "invalidFileType": "Noto‘g‘ri fayl turi.",
+      "fileNotUploaded": "Fayl yuklanmadi.",
+      "filesNotUploaded": "Fayllar yuklanmadi.",
+      "multipleFilesNotAllowed": "Faqat bitta rasmga ruxsat beriladi.",
+      "maxFilesExceeded": "Maksimal 4 ta rasmga ruxsat beriladi."
     }
   },
 

@@ -1,4 +1,28 @@
 {
+  "users": {
+    "errors": {
+      "usernameAlreadyExists": "Username already exists"
+    },
+    "validation": {
+      "username": "Username is required",
+      "password": "Password is required",
+      "fullName": "Full Name is required",
+      "phoneNumber": "Phone Number is required",
+      "gender": "Gender is required",
+      "birthday": "Birthday is required",
+      "address": "Address is required",
+      "profilePhoto": "Profile Photo is required",
+      "invalid_profilePhoto_url": "Invalid Profile Photo Url",
+      "subjects": "Subjects are required",
+      "groups": "Groups are required",
+      "parent": "Parent is required",
+      "group": "Group is required",
+      "children": "Children are required",
+      "invalid_email": "Invalid Email",
+      "status": "Status is required"
+    }
+  },
+
   "admin": {
     "errors": {
       "failed_to_fetch_admins": "Failed to fetch admins!",
@@ -13,6 +37,21 @@
       "created": "Admin created successfully!",
       "updated": "Admin updated successfully!",
       "deleted": "Admin deleted successfully!"
+    }
+  },
+
+  "upload": {
+    "success": {
+      "successMessage": "File uploaded successfully",
+      "successMessages": "Files uploaded successfully"
+    },
+    "errors": {
+      "fileSizeLimitExceeded": "File size limit exceeded",
+      "invalidFileType": "Invalid file type",
+      "fileNotUploaded": "File not uploaded",
+      "filesNotUploaded": "Files not uploaded",
+      "multipleFilesNotAllowed": "Only one image is allowed for this route.",
+      "maxFilesExceeded": "A maximum of 4 images are allowed for this route."
     }
   },
 
