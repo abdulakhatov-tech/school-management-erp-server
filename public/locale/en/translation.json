@@ -40,6 +40,23 @@
     }
   },
 
+  "teacher": {
+    "errors": {
+      "failed_to_fetch_teachers": "Failed to fetch teachers!",
+      "failed_to_fetch_teacher": "Failed to fetch teacher!",
+      "failed_to_create_teacher": "Failed to create teacher!",
+      "failed_to_update_teacher": "Failed to update!",
+      "failed_to_delete_teacher": "Failed to delete!",
+      "teacher_id_required": "Teacher ID is required!",
+      "teacher_not_found": "Teacher not found!"
+    },
+    "success": {
+      "created": "Teacher created successfully!",
+      "updated": "Teacher updated successfully!",
+      "deleted": "Teacher deleted successfully!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "File uploaded successfully",

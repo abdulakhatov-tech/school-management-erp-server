@@ -40,6 +40,23 @@
     }
   },
 
+  "teacher": {
+    "errors": {
+      "failed_to_fetch_teachers": "O'qituvchilarni olish muvaffaqiyatsiz tugadi!",
+      "failed_to_fetch_teacher": "O'qituvchini olish muvaffaqiyatsiz tugadi!",
+      "failed_to_create_teacher": "O'qituvchini yaratish muvaffaqiyatsiz tugadi!",
+      "failed_to_update_teacher": "Yangilash muvaffaqiyatsiz tugadi!",
+      "failed_to_delete_teacher": "O'chirish muvaffaqiyatsiz tugadi!",
+      "teacher_id_required": "O'qituvchi ID talab qilinadi!",
+      "teacher_not_found": "O'qituvchi topilmadi!"
+    },
+    "success": {
+      "created": "O'qituvchi muvaffaqiyatli yaratildi!",
+      "updated": "O'qituvchi muvaffaqiyatli yangilandi!",
+      "deleted": "O'qituvchi muvaffaqiyatli o‘chirildi!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Fayl muvaffaqiyatli yuklandi.",

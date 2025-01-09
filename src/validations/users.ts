@@ -40,3 +40,49 @@ export const validateCreateAdmin = (data: any) => {
 
   return schema.parseAsync(data);
 };
+
+export const validateCreateTeacher = (data: any) => {
+  const schema = z.object({
+    username: z
+      .string({ required_error: "users.validation.username" })
+      .min(1, { message: "users.validation.username" }),
+    password: z
+      .string({ required_error: "users.validation.password" })
+      .min(1, { message: "users.validation.password" }),
+
+    fullName: z
+      .string({ required_error: "users.validation.fullName" })
+      .min(1, { message: "users.validation.fullName" }),
+    phoneNumber: z
+      .string({ required_error: "users.validation.phoneNumber" })
+      .min(1, { message: "users.validation.phoneNumber" }),
+    email: z
+      .string()
+      .email({ message: "users.validation.invalid_email" })
+      .optional(),
+    gender: z.enum(["male", "female"], {
+      required_error: "users.validation.gender",
+    }),
+    birthday: z
+      .string({ required_error: "users.validation.birthday" })
+      .min(1, { message: "users.validation.birthday" }),
+    address: z
+      .string({ required_error: "users.validation.address" })
+      .min(1, { message: "users.validation.address" }),
+    profilePhoto: z
+      .string({
+        required_error: "users.validation.profilePhoto",
+      })
+      .url({ message: "users.validation.invalid_profilePhoto_url" }),
+    status: z
+      .string({ required_error: "users.validation.status" })
+      .min(1, { message: "users.validation.status" }),
+    // subjects: z
+    //   .array(z.string(), {
+    //     required_error: "users.validation.subjects",
+    //   })
+    //   .min(1, { message: "users.validation.subjects" }),
+  });
+
+  return schema.parseAsync(data);
+};

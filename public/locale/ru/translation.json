@@ -23,6 +23,23 @@
     }
   },
 
+  "teacher": {
+    "errors": {
+      "failed_to_fetch_teachers": "Не удалось получить учителей!",
+      "failed_to_fetch_teacher": "Не удалось получить учителя!",
+      "failed_to_create_teacher": "Не удалось создать учителя!",
+      "failed_to_update_teacher": "Не удалось обновить!",
+      "failed_to_delete_teacher": "Не удалось удалить!",
+      "teacher_id_required": "Требуется ID учителя!",
+      "teacher_not_found": "Учитель не найден!"
+    },
+    "success": {
+      "created": "Учитель успешно создан!",
+      "updated": "Учитель успешно обновлен!",
+      "deleted": "Учитель успешно удален!"
+    }
+  },
+
   "admin": {
     "errors": {
       "failed_to_fetch_admins": "Не удалось получить администраторов!",
