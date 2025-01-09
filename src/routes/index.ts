@@ -6,6 +6,7 @@ import {
   uploadRoutes,
   classesRoutes,
   teachersRoutes,
+  studentsRoutes,
   analyticsRoutes,
 } from "./api";
 
@@ -19,5 +20,6 @@ router.use("/analytics", analyticsRoutes);
 // Users
 router.use("/admins", adminsRoutes);
 router.use("/teachers", teachersRoutes);
+router.use("/students", studentsRoutes);
 
 export default router;

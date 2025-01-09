@@ -1,0 +1,157 @@
+import { TMeta } from "../../../interfaces/meta";
+import { IStudent } from "../../../interfaces/user";
+import { StudentModel } from "../../../models/user";
+import { CreatePropsI, QueryParamsPropsI } from "./interface";
+
+class StudentsService {
+  // Get all students with pagination, search, and status filtering
+  public async getAll({
+    page,
+    limit,
+    search,
+    status,
+  }: QueryParamsPropsI): Promise<{
+    data: IStudent[];
+    meta?: TMeta;
+  }> {
+    try {
+      // Build the query object
+      const query: any = {};
+
+      // Add search criteria if provided
+      if (search) {
+        query.$or = [
+          { fullName: { $regex: search, $options: "i" } },
+          { username: { $regex: search, $options: "i" } },
+        ];
+      }
+
+      // Add status filter if provided
+      if (status) {
+        query.status = status;
+      }
+
+      if (!page || !limit) {
+        // Fetch all students without pagination
+        const data = await StudentModel.find(query).exec();
+        return { data };
+      }
+
+      // Pagination logic
+      const skip = (page - 1) * limit;
+      const data = await StudentModel.find(query)
+        .skip(skip)
+        .limit(limit)
+        .exec();
+
+      // Count the total number of items
+      const total = await StudentModel.countDocuments(query).exec();
+
+      return {
+        data,
+        meta: {
+          total,
+          skip,
+          limit,
+        },
+      };
+    } catch (error) {
+      throw new Error("student.errors.failed_to_fetch_students");
+    }
+  }
+
+  // Get student by ID
+  public async getById(studentId: string): Promise<IStudent> {
+    try {
+      if (!studentId) {
+        throw new Error("student.errors.student_id_required");
+      }
+
+      const student = await StudentModel.findById(studentId).exec();
+
+      if (!student) {
+        throw new Error("student.errors.student_not_found");
+      }
+
+      return student;
+    } catch (error) {
+      throw error instanceof Error
+        ? error
+        : new Error("student.errors.failed_to_fetch_student");
+    }
+  }
+
+  // Create a new student
+  public async create(body: CreatePropsI): Promise<IStudent> {
+    try {
+      // Check if username already exists
+      const existingUser = await StudentModel.findOne({
+        username: body.username,
+      });
+
+      if (existingUser) {
+        throw new Error("users.errors.usernameAlreadyExists");
+      }
+
+      // Create student
+      const student = await StudentModel.create(body);
+
+      return student;
+    } catch (error) {
+      throw error instanceof Error
+        ? error
+        : new Error("student.errors.failed_to_create_student");
+    }
+  }
+
+  // Update student by ID
+  public async updateById(
+    studentId: string,
+    body: CreatePropsI
+  ): Promise<IStudent> {
+    try {
+      if (!studentId) {
+        throw new Error("student.errors.student_id_required");
+      }
+
+      const updatedStudent = await StudentModel.findByIdAndUpdate(
+        studentId,
+        { $set: body },
+        { new: true }
+      ).exec();
+
+      if (!updatedStudent) {
+        throw new Error("student.errors.student_not_found");
+      }
+
+      return updatedStudent;
+    } catch (error) {
+      throw error instanceof Error
+        ? error
+        : new Error("student.errors.failed_to_update_student");
+    }
+  }
+
+  // Delete student by ID
+  public async deleteById(studentId: string): Promise<void> {
+    try {
+      if (!studentId) {
+        throw new Error("student.errors.student_id_required");
+      }
+
+      const deletedStudent = await StudentModel.findByIdAndDelete(
+        studentId
+      ).exec();
+
+      if (!deletedStudent) {
+        throw new Error("student.errors.student_not_found");
+      }
+    } catch (error) {
+      throw error instanceof Error
+        ? error
+        : new Error("student.errors.failed_to_delete_student");
+    }
+  }
+}
+
+export default new StudentsService();
