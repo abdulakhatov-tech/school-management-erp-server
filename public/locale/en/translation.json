@@ -14,9 +14,9 @@
       "profilePhoto": "Profile Photo is required",
       "invalid_profilePhoto_url": "Invalid Profile Photo Url",
       "subjects": "Subjects are required",
-      "groups": "Groups are required",
+      "classes": "Classes are required",
+      "class": "Class is required",
       "parent": "Parent is required",
-      "group": "Group is required",
       "children": "Children are required",
       "invalid_email": "Invalid Email",
       "status": "Status is required"
@@ -54,6 +54,40 @@
       "created": "Teacher created successfully!",
       "updated": "Teacher updated successfully!",
       "deleted": "Teacher deleted successfully!"
+    }
+  },
+
+  "student": {
+    "errors": {
+      "failed_to_fetch_students": "Failed to fetch students!",
+      "failed_to_fetch_student": "Failed to fetch student!",
+      "failed_to_create_student": "Failed to create student!",
+      "failed_to_update_student": "Failed to update!",
+      "failed_to_delete_student": "Failed to delete!",
+      "student_id_required": "Student ID is required!",
+      "student_not_found": "Student not found!"
+    },
+    "success": {
+      "created": "Student created successfully!",
+      "updated": "Student updated successfully!",
+      "deleted": "Student deleted successfully!"
+    }
+  },
+
+  "parent": {
+    "errors": {
+      "failed_to_fetch_parents": "Failed to fetch parents!",
+      "failed_to_fetch_parent": "Failed to fetch parent!",
+      "failed_to_create_parent": "Failed to create parent!",
+      "failed_to_update_parent": "Failed to update!",
+      "failed_to_delete_parent": "Failed to delete!",
+      "parent_id_required": "Parent ID is required!",
+      "parent_not_found": "Parent not found!"
+    },
+    "success": {
+      "created": "Parent created successfully!",
+      "updated": "Parent updated successfully!",
+      "deleted": "Parent deleted successfully!"
     }
   },
 

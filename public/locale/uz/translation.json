@@ -57,6 +57,40 @@
     }
   },
 
+  "student": {
+    "errors": {
+      "failed_to_fetch_students": "O'qituvchilarni olish muvaffaqiyatsiz tugadi!",
+      "failed_to_fetch_student": "O'qituvchi olish muvaffaqiyatsiz tugadi!",
+      "failed_to_create_student": "O'qituvchi yaratish muvaffaqiyatsiz tugadi!",
+      "failed_to_update_student": "Yangilash muvaffaqiyatsiz tugadi!",
+      "failed_to_delete_student": "O'chirish muvaffaqiyatsiz tugadi!",
+      "student_id_required": "O'qituvchi ID talab qilinadi!",
+      "student_not_found": "O'qituvchi topilmadi!"
+    },
+    "success": {
+      "created": "O'qituvchi muvaffaqiyatli yaratildi!",
+      "updated": "O'qituvchi muvaffaqiyatli yangilandi!",
+      "deleted": "O'qituvchi muvaffaqiyatli o‘chirildi!"
+    }
+  },
+
+  "parent": {
+    "errors": {
+      "failed_to_fetch_parents": "Ota-onlarin olish muvaffaqiyatsiz tugadi!",
+      "failed_to_fetch_parent": "Ota-oni olish muvaffaqiyatsiz tugadi!",
+      "failed_to_create_parent": "Ota-oni yaratish muvaffaqiyatsiz tugadi!",
+      "failed_to_update_parent": "Yangilash muvaffaqiyatsiz tugadi!",
+      "failed_to_delete_parent": "O'chirish muvaffaqiyatsiz tugadi!",
+      "parent_id_required": "Ota-oni ID talab qilinadi!",
+      "parent_not_found": "Ota-oni topilmadi!"
+    },
+    "success": {
+      "created": "Ota-oni muvaffaqiyatli yaratildi!",
+      "updated": "Ota-oni muvaffaqiyatli yangilandi!",
+      "deleted": "Ota-oni muvaffaqiyatli o‘chirildi!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Fayl muvaffaqiyatli yuklandi.",

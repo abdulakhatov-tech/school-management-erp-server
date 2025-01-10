@@ -5,6 +5,7 @@ import {
   adminsRoutes,
   uploadRoutes,
   classesRoutes,
+  parentsRoutes,
   teachersRoutes,
   studentsRoutes,
   analyticsRoutes,
@@ -21,5 +22,6 @@ router.use("/analytics", analyticsRoutes);
 router.use("/admins", adminsRoutes);
 router.use("/teachers", teachersRoutes);
 router.use("/students", studentsRoutes);
+router.use("/parents", parentsRoutes);
 
 export default router;

@@ -33,13 +33,16 @@ class StudentsService {
 
       if (!page || !limit) {
         // Fetch all students without pagination
-        const data = await StudentModel.find(query).exec();
+        const data = await StudentModel.find(query)
+          .populate("parent", "fullName phoneNumber")
+          .exec();
         return { data };
       }
 
       // Pagination logic
       const skip = (page - 1) * limit;
       const data = await StudentModel.find(query)
+        .populate("parent", "fullName phoneNumber")
         .skip(skip)
         .limit(limit)
         .exec();

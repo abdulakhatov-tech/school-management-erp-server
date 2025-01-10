@@ -132,3 +132,37 @@ export const validateCreateStudent = (data: any) => {
 
   return schema.parseAsync(data);
 };
+
+export const validateCreateParent = (data: any) => {
+  const schema = z.object({
+    username: z
+      .string({ required_error: "users.validation.username" })
+      .min(1, { message: "users.validation.username" }),
+    password: z
+      .string({ required_error: "users.validation.password" })
+      .min(1, { message: "users.validation.password" }),
+
+    fullName: z
+      .string({ required_error: "users.validation.fullName" })
+      .min(1, { message: "users.validation.fullName" }),
+    phoneNumber: z
+      .string({ required_error: "users.validation.phoneNumber" })
+      .min(1, { message: "users.validation.phoneNumber" }),
+    email: z
+      .string()
+      .email({ message: "users.validation.invalid_email" })
+      .optional(),
+    status: z
+      .string({ required_error: "users.validation.status" })
+      .min(1, { message: "users.validation.status" }),
+    children: z
+      .array(z.string(), {
+        required_error: "users.validation.children",
+      })
+      .min(1, {
+        message: "users.validation.children",
+      }),
+  });
+
+  return schema.parseAsync(data);
+};

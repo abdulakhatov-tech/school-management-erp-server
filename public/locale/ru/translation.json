@@ -57,6 +57,40 @@
     }
   },
 
+  "student": {
+    "errors": {
+      "failed_to_fetch_students": "Не удалось получить студентов!",
+      "failed_to_fetch_student": "Не удалось получить студента!",
+      "failed_to_create_student": "Не удалось создать студента!",
+      "failed_to_update_student": "Не удалось обновить!",
+      "failed_to_delete_student": "Не удалось удалить!",
+      "student_id_required": "Требуется ID студента!",
+      "student_not_found": "Студент не найден!"
+    },
+    "success": {
+      "created": "Студент успешно создан!",
+      "updated": "Студент успешно обновлен!",
+      "deleted": "Студент успешно удален!"
+    }
+  },
+
+  "parent": {
+    "errors": {
+      "failed_to_fetch_parents": "Не удалось получить родителей!",
+      "failed_to_fetch_parent": "Не удалось получить родителя!",
+      "failed_to_create_parent": "Не удалось создать родителя!",
+      "failed_to_update_parent": "Не удалось обновить!",
+      "failed_to_delete_parent": "Не удалось удалить!",
+      "parent_id_required": "Требуется ID родителя!",
+      "parent_not_found": "Родитель не найден!"
+    },
+    "success": {
+      "created": "Родитель успешно создан!",
+      "updated": "Родитель успешно обновлен!",
+      "deleted": "Родитель успешно удален!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Файл успешно загружен.",
