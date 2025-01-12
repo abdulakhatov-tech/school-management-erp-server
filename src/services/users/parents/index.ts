@@ -1,6 +1,6 @@
 import { TMeta } from "../../../interfaces/meta";
 import { IParent } from "../../../interfaces/user";
-import { ParentModel } from "../../../models/user";
+import { ParentModel, StudentModel } from "../../../models/user";
 import { CreatePropsI, QueryParamsPropsI } from "./interface";
 
 class ParentsService {
@@ -96,6 +96,14 @@ class ParentsService {
       // Create parent
       const parent = await ParentModel.create(body);
 
+      // Updating related student records
+      if (body.children && body.children.length > 0) {
+        await StudentModel.updateMany(
+          { _id: { $in: body.children } },
+          { parent: parent._id }
+        );
+      }
+
       return parent;
     } catch (error) {
       throw error instanceof Error
@@ -124,6 +132,14 @@ class ParentsService {
         throw new Error("parent.errors.parent_not_found");
       }
 
+      // Updating related student records
+      if (body.children && body.children.length > 0) {
+        await StudentModel.updateMany(
+          { _id: { $in: body.children } },
+          { parent: updatedParent._id }
+        );
+      }
+
       return updatedParent;
     } catch (error) {
       throw error instanceof Error
@@ -146,6 +162,12 @@ class ParentsService {
       if (!deletedParent) {
         throw new Error("parent.errors.parent_not_found");
       }
+
+      // Remove parent reference from students
+      await StudentModel.updateMany(
+        { parent: parentId },
+        { $set: { parent: null } }
+      );
     } catch (error) {
       throw error instanceof Error
         ? error
