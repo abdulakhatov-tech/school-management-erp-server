@@ -1,5 +1,7 @@
 import { Model, model, Schema, Types } from "mongoose";
+
 import { IClass } from "../../interfaces/class";
+import { ClassGradeEnum, ClassStatusEnum } from "./../../interfaces/class";
 
 const ClassSchema = new Schema<IClass>(
   {
@@ -10,13 +12,21 @@ const ClassSchema = new Schema<IClass>(
     },
     capacity: {
       type: Number,
-      required: true,
-      min: 1,
-      max: 100,
+      default: 0,
     },
     teacher: {
       type: Schema.Types.ObjectId,
       ref: "teacher",
+      required: true,
+    },
+    status: {
+      type: String,
+      enum: ClassStatusEnum,
+      default: "pending",
+    },
+    room: {
+      type: Schema.Types.ObjectId,
+      ref: "room",
       required: true,
     },
     lessons: [
@@ -33,20 +43,8 @@ const ClassSchema = new Schema<IClass>(
     ],
     grade: {
       type: String,
+      enum: ClassGradeEnum,
       required: true,
-      enum: [
-        "1 Grade",
-        "2 Grade",
-        "3 Grade",
-        "4 Grade",
-        "5 Grade",
-        "6 Grade",
-        "7 Grade",
-        "8 Grade",
-        "9 Grade",
-        "10 Grade",
-        "11 Grade",
-      ],
     },
   },
   {

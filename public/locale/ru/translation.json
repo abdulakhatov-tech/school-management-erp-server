@@ -91,6 +91,28 @@
     }
   },
 
+  "room": {
+    "errors": {
+      "failed_to_fetch_rooms": "Не удалось получить помещения!",
+      "failed_to_fetch_room": "Не удалось получить помещение!",
+      "failed_to_create_room": "Не удалось создать помещение!",
+      "failed_to_update_room": "Не удалось обновить!",
+      "failed_to_delete_room": "Не удалось удалить!",
+      "room_id_required": "Требуется ID помещения!",
+      "room_not_found": "Помещение не найдено!",
+      "nameAlreadyExists": "Комната уже существует!"
+    },
+    "success": {
+      "created": "Помещение успешно создано!",
+      "updated": "Помещение успешно обновлено!",
+      "deleted": "Помещение успешно удалено!"
+    },
+    "validation": {
+      "roomNameRequired": "Имя обязательно.",
+      "capacity": "Вместимость обязательна."
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Файл успешно загружен.",

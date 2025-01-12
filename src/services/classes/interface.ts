@@ -6,13 +6,9 @@ export interface QueryParamsPropsI {
 }
 
 export interface CreatePropsI {
-  username: string;
-  password: string;
-  fullName: string;
-  phoneNumber: string;
-  gender: string;
-  birthday: string;
-  address: string;
-  profilePhoto: string;
-  email?: string;
+  name: string;
+  status: string;
+  teacher: string;
+  room: string;
+  grade: string;
 }

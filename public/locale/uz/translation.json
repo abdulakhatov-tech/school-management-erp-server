@@ -91,6 +91,27 @@
     }
   },
 
+  "room": {
+    "errors": {
+      "failed_to_fetch_rooms": "Kabinetlarini olish muvaffaqiyatsiz tugadi!",
+      "failed_to_fetch_room": "Kabinetni olish muvaffaqiyatsiz tugadi!",
+      "failed_to_create_room": "Kabinetni yaratish muvaffaqiyatsiz tugadi!",
+      "failed_to_update_room": "Yangilash muvaffaqiyatsiz tugadi!",
+      "failed_to_delete_room": "O'chirish muvaffaqiyatsiz tugadi!",
+      "room_id_required": "Kabinet ID talab qilinadi!",
+      "room_not_found": "Kabinet topilmadi!"
+    },
+    "success": {
+      "created": "Kabinet muvaffaqiyatli yaratildi!",
+      "updated": "Kabinet muvaffaqiyatli yangilandi!",
+      "deleted": "Kabinet muvaffaqiyatli o‘chirildi!"
+    },
+    "validation": {
+      "roomNameRequired": "Nomi talab qilinadi.",
+      "capacity": "Sig‘imi talab qilinadi."
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Fayl muvaffaqiyatli yuklandi.",

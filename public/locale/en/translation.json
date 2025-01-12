@@ -91,6 +91,28 @@
     }
   },
 
+  "room": {
+    "errors": {
+      "failed_to_fetch_rooms": "Failed to fetch rooms!",
+      "failed_to_fetch_room": "Failed to fetch room!",
+      "failed_to_create_room": "Failed to create room!",
+      "failed_to_update_room": "Failed to update!",
+      "failed_to_delete_room": "Failed to delete!",
+      "room_id_required": "Room ID is required!",
+      "room_not_found": "Room not found!",
+      "nameAlreadyExists": "Room already exists!"
+    },
+    "success": {
+      "created": "Room created successfully!",
+      "updated": "Room updated successfully!",
+      "deleted": "Room deleted successfully!"
+    },
+    "validation": {
+      "roomNameRequired": "Name is required",
+      "capacity": "Capacity is required"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "File uploaded successfully",
@@ -121,7 +143,7 @@
 
   "auth": {
     "success": {
-        "message": "You have been logged in successfully!"
+      "message": "You have been logged in successfully!"
     },
     "errors": {
       "userNotFound": "User with the provided username does not exist.",
