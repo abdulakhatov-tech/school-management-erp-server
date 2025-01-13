@@ -10,5 +10,4 @@ export interface CreatePropsI {
   status: string;
   teacher: string;
   room: string;
-  grade: string;
 }

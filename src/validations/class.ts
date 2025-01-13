@@ -14,9 +14,6 @@ export const validateClassBody = (data: any) => {
     room: z.string({
       required_error: "class_form.room_required",
     }),
-    grade: z.string({
-      required_error: "class_form.grade_required",
-    }),
   });
 
   return schema.parseAsync(data);

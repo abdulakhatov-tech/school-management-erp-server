@@ -1,7 +1,7 @@
 import { Model, model, Schema, Types } from "mongoose";
 
 import { IClass } from "../../interfaces/class";
-import { ClassGradeEnum, ClassStatusEnum } from "./../../interfaces/class";
+import { ClassStatusEnum } from "./../../interfaces/class";
 
 const ClassSchema = new Schema<IClass>(
   {
@@ -41,11 +41,6 @@ const ClassSchema = new Schema<IClass>(
         ref: "student",
       },
     ],
-    grade: {
-      type: String,
-      enum: ClassGradeEnum,
-      required: true,
-    },
   },
   {
     timestamps: true,
