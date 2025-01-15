@@ -113,6 +113,58 @@
     }
   },
 
+  "class": {
+    "errors": {
+      "failed_to_fetch_classes": "Failed to fetch classes!",
+      "failed_to_fetch_class": "Failed to fetch class!",
+      "failed_to_create_class": "Failed to create class!",
+      "failed_to_update_class": "Failed to update!",
+      "failed_to_delete_class": "Failed to delete!",
+      "class_id_required": "Class ID is required!",
+      "class_not_found": "Class not found!",
+      "nameAlreadyExists": "Class already exists!"
+    },
+    "success": {
+      "created": "Class created successfully!",
+      "updated": "Class updated successfully!",
+      "deleted": "Class deleted successfully!"
+    },
+    "validation": {
+      "name": "Name is required!",
+      "status": "Status is required!",
+      "teacher": "Teacher is required!",
+      "room": "Room is required!"
+    }
+  },
+
+  "lesson": {
+    "errors": {
+      "failed_to_fetch_lessons": "Failed to fetch lessons!",
+      "failed_to_fetch_lesson": "Failed to fetch lesson!",
+      "failed_to_create_lesson": "Failed to create lesson!",
+      "failed_to_update_lesson": "Failed to update!",
+      "failed_to_delete_lesson": "Failed to delete!",
+      "lesson_id_required": "Lesson ID is required!",
+      "lesson_not_found": "Lesson not found!",
+      "nameAlreadyExists": "Lesson already exists!"
+    },
+    "success": {
+      "created": "Lesson created successfully!",
+      "updated": "Lesson updated successfully!",
+      "deleted": "Lesson deleted successfully!"
+    },
+    "validation": {
+      "name": "Name is required!",
+      "class": "Class is required!",
+      "teacher": "Teacher is required!",
+      "subject": "Subject is required!",
+      "day": "Weak day is required!",
+      "startTime": "Start time is required!",
+      "endTime": "End time is required!",
+      "status": "Status is required!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "File uploaded successfully",

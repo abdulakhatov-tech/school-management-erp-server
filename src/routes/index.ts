@@ -6,6 +6,8 @@ import {
   adminsRoutes,
   uploadRoutes,
   classesRoutes,
+  subjectRoutes,
+  lessonsRoutes,
   parentsRoutes,
   teachersRoutes,
   studentsRoutes,
@@ -18,6 +20,8 @@ router.use("/auth", authRoutes);
 router.use("/rooms", roomRoutes);
 router.use("/upload", uploadRoutes);
 router.use("/classes", classesRoutes);
+router.use("/lessons", lessonsRoutes);
+router.use("/subjects", subjectRoutes);
 router.use("/analytics", analyticsRoutes);
 
 // Users

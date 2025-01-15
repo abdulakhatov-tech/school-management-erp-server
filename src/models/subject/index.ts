@@ -16,6 +16,11 @@ const SubjectSchema = new Schema<ISubject>(
       type: String,
       required: true,
     },
+    status: {
+      type: String,
+      enum: ["active", "inactive", "pending"],
+      default: "pending",
+    },
     teachers: [
       {
         type: Schema.Types.ObjectId,

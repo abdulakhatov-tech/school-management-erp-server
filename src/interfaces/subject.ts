@@ -5,6 +5,7 @@ export interface ISubject {
   name: string;
   imgUrl: string;
   description: string;
+  status: "active" | "inactive" | "pending";
   teachers: Array<Types.ObjectId>;
   lessons: Array<Types.ObjectId>;
   createdAt: Date;

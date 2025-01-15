@@ -113,6 +113,58 @@
     }
   },
 
+  "class": {
+    "errors": {
+      "failed_to_fetch_classes": "Не удалось получить список классов!",
+      "failed_to_fetch_class": "Не удалось получить класс!",
+      "failed_to_create_class": "Не удалось создать класс!",
+      "failed_to_update_class": "Не удалось обновить класс!",
+      "failed_to_delete_class": "Не удалось удалить класс!",
+      "class_id_required": "ID класса обязателен!",
+      "class_not_found": "Класс не найден!",
+      "nameAlreadyExists": "Класс уже существует!"
+    },
+    "success": {
+      "created": "Класс успешно создан!",
+      "updated": "Класс успешно обновлен!",
+      "deleted": "Класс успешно удален!"
+    },
+    "validation": {
+      "name": "Имя обязательно!",
+      "status": "Статус обязателен!",
+      "teacher": "Учитель обязателен!",
+      "room": "Кабинет обязателен!"
+    }
+  },
+  
+  "lesson": {
+    "errors": {
+      "failed_to_fetch_lessons": "Не удалось получить список уроков!",
+      "failed_to_fetch_lesson": "Не удалось получить урок!",
+      "failed_to_create_lesson": "Не удалось создать урок!",
+      "failed_to_update_lesson": "Не удалось обновить урок!",
+      "failed_to_delete_lesson": "Не удалось удалить урок!",
+      "lesson_id_required": "ID урока обязателен!",
+      "lesson_not_found": "Урок не найден!",
+      "nameAlreadyExists": "Урок уже существует!"
+    },
+    "success": {
+      "created": "Урок успешно создан!",
+      "updated": "Урок успешно обновлен!",
+      "deleted": "Урок успешно удален!"
+    },
+    "validation": {
+      "name": "Имя обязательно!",
+      "class": "Класс обязателен!",
+      "teacher": "Учитель обязателен!",
+      "subject": "Предмет обязателен!",
+      "day": "День недели обязателен!",
+      "startTime": "Время начала обязательно!",
+      "endTime": "Время окончания обязательно!",
+      "status": "Статус обязателен!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Файл успешно загружен.",

@@ -112,6 +112,58 @@
     }
   },
 
+  "class": {
+    "errors": {
+      "failed_to_fetch_classes": "Sinflarni olishda xatolik yuz berdi!",
+      "failed_to_fetch_class": "Sinfni olishda xatolik yuz berdi!",
+      "failed_to_create_class": "Sinfni yaratishda xatolik yuz berdi!",
+      "failed_to_update_class": "Sinfni yangilashda xatolik yuz berdi!",
+      "failed_to_delete_class": "Sinfni o‘chirishda xatolik yuz berdi!",
+      "class_id_required": "Sinf ID talab qilinadi!",
+      "class_not_found": "Sinf topilmadi!",
+      "nameAlreadyExists": "Bunday sinf allaqachon mavjud!"
+    },
+    "success": {
+      "created": "Sinf muvaffaqiyatli yaratildi!",
+      "updated": "Sinf muvaffaqiyatli yangilandi!",
+      "deleted": "Sinf muvaffaqiyatli o‘chirildi!"
+    },
+    "validation": {
+      "name": "Ism talab qilinadi!",
+      "status": "Holat talab qilinadi!",
+      "teacher": "O‘qituvchi talab qilinadi!",
+      "room": "Xona talab qilinadi!"
+    }
+  },
+
+  "lesson": {
+    "errors": {
+      "failed_to_fetch_lessons": "Darslarni olishda xatolik yuz berdi!",
+      "failed_to_fetch_lesson": "Darsni olishda xatolik yuz berdi!",
+      "failed_to_create_lesson": "Darsni yaratishda xatolik yuz berdi!",
+      "failed_to_update_lesson": "Darsni yangilashda xatolik yuz berdi!",
+      "failed_to_delete_lesson": "Darsni o‘chirishda xatolik yuz berdi!",
+      "lesson_id_required": "Dars ID talab qilinadi!",
+      "lesson_not_found": "Dars topilmadi!",
+      "nameAlreadyExists": "Bunday dars allaqachon mavjud!"
+    },
+    "success": {
+      "created": "Dars muvaffaqiyatli yaratildi!",
+      "updated": "Dars muvaffaqiyatli yangilandi!",
+      "deleted": "Dars muvaffaqiyatli o‘chirildi!"
+    },
+    "validation": {
+      "name": "Ism talab qilinadi!",
+      "class": "Sinf talab qilinadi!",
+      "teacher": "O‘qituvchi talab qilinadi!",
+      "subject": "Fan talab qilinadi!",
+      "day": "Hafta kuni talab qilinadi!",
+      "startTime": "Boshlanish vaqti talab qilinadi!",
+      "endTime": "Tugash vaqti talab qilinadi!",
+      "status": "Holat talab qilinadi!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Fayl muvaffaqiyatli yuklandi.",
