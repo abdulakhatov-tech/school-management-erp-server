@@ -3,6 +3,7 @@ import { Router } from "express";
 import {
   roomRoutes,
   authRoutes,
+  examsRoutes,
   adminsRoutes,
   uploadRoutes,
   classesRoutes,
@@ -12,7 +13,7 @@ import {
   teachersRoutes,
   studentsRoutes,
   analyticsRoutes,
-  examsRoutes,
+  assignmentsRoutes,
 } from "./api";
 
 const router = Router();
@@ -25,6 +26,7 @@ router.use("/classes", classesRoutes);
 router.use("/lessons", lessonsRoutes);
 router.use("/subjects", subjectRoutes);
 router.use("/analytics", analyticsRoutes);
+router.use("/assignments", assignmentsRoutes);
 
 // Users
 router.use("/admins", adminsRoutes);

@@ -6,6 +6,7 @@ export { default as lessonsRoutes } from "./lessons";
 export { default as classesRoutes } from "./classes";
 export { default as subjectRoutes } from "./subjects";
 export { default as analyticsRoutes } from "./analytics";
+export { default as assignmentsRoutes } from "./assignments";
 // export { default as eventRoutes } from "./event";
 // export { default as announcementRoutes } from "./announcement";
 

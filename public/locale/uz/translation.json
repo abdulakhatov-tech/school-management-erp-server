@@ -164,6 +164,54 @@
     }
   },
 
+  "exam": {
+    "errors": {
+      "failed_to_fetch_exams": "Imtihonlarni olishda xatolik yuz berdi!",
+      "failed_to_fetch_exam": "Imtihonni olishda xatolik yuz berdi!",
+      "failed_to_create_exam": "Imtihonni yaratib bo'lmadi!",
+      "failed_to_update_exam": "Yangilab bo'lmadi!",
+      "failed_to_delete_exam": "O'chirib bo'lmadi!",
+      "exam_id_required": "Imtihon ID majburiy!",
+      "exam_not_found": "Imtihon topilmadi!",
+      "nameAlreadyExists": "Imtihon allaqachon mavjud!"
+    },
+    "success": {
+      "created": "Imtihon muvaffaqiyatli yaratildi!",
+      "updated": "Imtihon muvaffaqiyatli yangilandi!",
+      "deleted": "Imtihon muvaffaqiyatli o'chirildi!"
+    },
+    "validation": {
+      "name": "Nomi majburiy!",
+      "lesson": "Dars majburiy!",
+      "startTime": "Boshlanish vaqti majburiy!",
+      "endTime": "Tugash vaqti majburiy!"
+    }
+  },
+
+  "assignment": {
+    "errors": {
+      "failed_to_fetch_assignments": "Vazifalarni olishda xatolik yuz berdi!",
+      "failed_to_fetch_assignment": "Vazifani olishda xatolik yuz berdi!",
+      "failed_to_create_assignment": "Vazifani yaratib bo'lmadi!",
+      "failed_to_update_assignment": "Yangilab bo'lmadi!",
+      "failed_to_delete_assignment": "O'chirib bo'lmadi!",
+      "assignment_id_required": "Vazifa ID majburiy!",
+      "assignment_not_found": "Vazifa topilmadi!",
+      "nameAlreadyExists": "Vazifa allaqachon mavjud!"
+    },
+    "success": {
+      "created": "Vazifa muvaffaqiyatli yaratildi!",
+      "updated": "Vazifa muvaffaqiyatli yangilandi!",
+      "deleted": "Vazifa muvaffaqiyatli o'chirildi!"
+    },
+    "validation": {
+      "name": "Nomi majburiy!",
+      "lesson": "Dars majburiy!",
+      "dueDate": "Topsirish sanasi majburiy!",
+      "startDate": "Boshlanish sanasi majburiy!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Fayl muvaffaqiyatli yuklandi.",

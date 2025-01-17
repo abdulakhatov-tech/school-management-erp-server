@@ -136,7 +136,7 @@
       "room": "Кабинет обязателен!"
     }
   },
-  
+
   "lesson": {
     "errors": {
       "failed_to_fetch_lessons": "Не удалось получить список уроков!",
@@ -162,6 +162,54 @@
       "startTime": "Время начала обязательно!",
       "endTime": "Время окончания обязательно!",
       "status": "Статус обязателен!"
+    }
+  },
+
+  "exam": {
+    "errors": {
+      "failed_to_fetch_exams": "Не удалось получить экзамены!",
+      "failed_to_fetch_exam": "Не удалось получить экзамен!",
+      "failed_to_create_exam": "Не удалось создать экзамен!",
+      "failed_to_update_exam": "Не удалось обновить!",
+      "failed_to_delete_exam": "Не удалось удалить!",
+      "exam_id_required": "Требуется ID экзамена!",
+      "exam_not_found": "Экзамен не найден!",
+      "nameAlreadyExists": "Экзамен уже существует!"
+    },
+    "success": {
+      "created": "Экзамен успешно создан!",
+      "updated": "Экзамен успешно обновлен!",
+      "deleted": "Экзамен успешно удален!"
+    },
+    "validation": {
+      "name": "Название обязательно!",
+      "lesson": "Урок обязателен!",
+      "startTime": "Время начала обязательно!",
+      "endTime": "Время окончания обязательно!"
+    }
+  },
+
+  "assignment": {
+    "errors": {
+      "failed_to_fetch_assignments": "Не удалось получить задания!",
+      "failed_to_fetch_assignment": "Не удалось получить задание!",
+      "failed_to_create_assignment": "Не удалось создать задание!",
+      "failed_to_update_assignment": "Не удалось обновить!",
+      "failed_to_delete_assignment": "Не удалось удалить!",
+      "assignment_id_required": "Требуется ID задания!",
+      "assignment_not_found": "Задание не найдено!",
+      "nameAlreadyExists": "Задание уже существует!"
+    },
+    "success": {
+      "created": "Задание успешно создано!",
+      "updated": "Задание успешно обновлено!",
+      "deleted": "Задание успешно удалено!"
+    },
+    "validation": {
+      "name": "Название обязательно!",
+      "lesson": "Урок обязателен!",
+      "dueDate": "Срок сдачи обязателен!",
+      "startDate": "Дата начала обязательна!"
     }
   },
 

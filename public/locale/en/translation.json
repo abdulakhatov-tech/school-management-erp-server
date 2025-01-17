@@ -165,6 +165,54 @@
     }
   },
 
+  "exam": {
+    "errors": {
+      "failed_to_fetch_exams": "Failed to fetch exams!",
+      "failed_to_fetch_exam": "Failed to fetch exam!",
+      "failed_to_create_exam": "Failed to create exam!",
+      "failed_to_update_exam": "Failed to update!",
+      "failed_to_delete_exam": "Failed to delete!",
+      "exam_id_required": "Exam ID is required!",
+      "exam_not_found": "Exam not found!",
+      "nameAlreadyExists": "Exam already exists!"
+    },
+    "success": {
+      "created": "Exam created successfully!",
+      "updated": "Exam updated successfully!",
+      "deleted": "Exam deleted successfully!"
+    },
+    "validation": {
+      "name":"Name is required!",
+      "lesson": "Lesson is required!",
+      "startTime": "Start time is required!",
+      "endTime": "End time is required!"
+    }
+  },
+
+  "assignment": {
+    "errors": {
+      "failed_to_fetch_assignments": "Failed to fetch assignments!",
+      "failed_to_fetch_assignment": "Failed to fetch assignment!",
+      "failed_to_create_assignment": "Failed to create assignment!",
+      "failed_to_update_assignment": "Failed to update!",
+      "failed_to_delete_assignment": "Failed to delete!",
+      "assignment_id_required": "Assignment ID is required!",
+      "assignment_not_found": "Assignment not found!",
+      "nameAlreadyExists": "Assignment already exists!"
+    },
+    "success": {
+      "created": "Assignment created successfully!",
+      "updated": "Assignment updated successfully!",
+      "deleted": "Assignment deleted successfully!"
+    },
+    "validation": {
+      "name": "Name is required!",
+      "lesson": "Lesson is required!",
+      "dueDate": "Due date is required!",
+      "startDate": "Start date is required!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "File uploaded successfully",
