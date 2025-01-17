@@ -28,7 +28,7 @@ router.post(
 
 // PUT: update an existing subject by id
 router.put(
-  "/update",
+  "/:subjectId",
   verifyToken,
   verifyRoles("admin", "super-admin"),
   updateSubjectById
@@ -36,7 +36,7 @@ router.put(
 
 // DELETE: delete a subject by id
 router.delete(
-  "/delete",
+  "/:subjectId",
   verifyToken,
   verifyRoles("admin", "super-admin"),
   deleteSubjectById

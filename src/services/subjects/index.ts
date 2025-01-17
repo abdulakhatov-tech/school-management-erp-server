@@ -30,13 +30,16 @@ class SubjectsService {
 
       if (!page || !limit) {
         // Fetch all subjects without pagination
-        const data = await SubjectModel.find(query).exec();
+        const data = await SubjectModel.find(query)
+          .populate("teachers", "fullName")
+          .exec();
         return { data };
       }
 
       // Pagination logic
       const skip = (page - 1) * limit;
       const data = await SubjectModel.find(query)
+        .populate("teachers", "fullName")
         .skip(skip)
         .limit(limit)
         .exec();

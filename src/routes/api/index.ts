@@ -1,5 +1,6 @@
 export { default as roomRoutes } from "./room";
 export { default as authRoutes } from "./auth";
+export { default as examsRoutes } from "./exams";
 export { default as uploadRoutes } from "./upload";
 export { default as lessonsRoutes } from "./lessons";
 export { default as classesRoutes } from "./classes";

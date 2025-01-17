@@ -12,12 +12,14 @@ import {
   teachersRoutes,
   studentsRoutes,
   analyticsRoutes,
+  examsRoutes,
 } from "./api";
 
 const router = Router();
 
 router.use("/auth", authRoutes);
 router.use("/rooms", roomRoutes);
+router.use("/exams", examsRoutes);
 router.use("/upload", uploadRoutes);
 router.use("/classes", classesRoutes);
 router.use("/lessons", lessonsRoutes);
