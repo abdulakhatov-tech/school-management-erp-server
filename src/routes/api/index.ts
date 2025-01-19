@@ -3,6 +3,7 @@ export { default as authRoutes } from "./auth";
 export { default as examsRoutes } from "./exams";
 export { default as uploadRoutes } from "./upload";
 export { default as lessonsRoutes } from "./lessons";
+export { default as resultsRoutes } from "./results";
 export { default as classesRoutes } from "./classes";
 export { default as subjectRoutes } from "./subjects";
 export { default as analyticsRoutes } from "./analytics";

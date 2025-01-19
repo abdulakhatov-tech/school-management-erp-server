@@ -10,6 +10,7 @@ import {
   subjectRoutes,
   lessonsRoutes,
   parentsRoutes,
+  resultsRoutes,
   teachersRoutes,
   studentsRoutes,
   analyticsRoutes,
@@ -24,6 +25,7 @@ router.use("/exams", examsRoutes);
 router.use("/upload", uploadRoutes);
 router.use("/classes", classesRoutes);
 router.use("/lessons", lessonsRoutes);
+router.use("/results", resultsRoutes);
 router.use("/subjects", subjectRoutes);
 router.use("/analytics", analyticsRoutes);
 router.use("/assignments", assignmentsRoutes);
