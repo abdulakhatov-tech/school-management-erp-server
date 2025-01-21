@@ -25,6 +25,9 @@ const AssignmentSchema = new Schema<IAssignment>({
       ref: "result",
     },
   ],
+},
+{
+  timestamps: true
 });
 
 const AssignmentModel: Model<IAssignment> = model<IAssignment>(

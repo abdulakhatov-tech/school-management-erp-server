@@ -4,6 +4,7 @@ import {
   roomRoutes,
   authRoutes,
   examsRoutes,
+  eventsRoutes,
   adminsRoutes,
   uploadRoutes,
   classesRoutes,
@@ -15,6 +16,7 @@ import {
   studentsRoutes,
   analyticsRoutes,
   assignmentsRoutes,
+  announcementsRoutes,
 } from "./api";
 
 const router = Router();
@@ -22,6 +24,7 @@ const router = Router();
 router.use("/auth", authRoutes);
 router.use("/rooms", roomRoutes);
 router.use("/exams", examsRoutes);
+router.use("/events", eventsRoutes);
 router.use("/upload", uploadRoutes);
 router.use("/classes", classesRoutes);
 router.use("/lessons", lessonsRoutes);
@@ -29,6 +32,7 @@ router.use("/results", resultsRoutes);
 router.use("/subjects", subjectRoutes);
 router.use("/analytics", analyticsRoutes);
 router.use("/assignments", assignmentsRoutes);
+router.use("/announcements", announcementsRoutes);
 
 // Users
 router.use("/admins", adminsRoutes);
