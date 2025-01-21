@@ -10,6 +10,8 @@ class AdminsService {
     limit,
     search,
     status,
+    startDate,
+    dueDate,
   }: QueryParamsPropsI): Promise<{
     data: IAdmin[];
     meta?: TMeta;
@@ -35,6 +37,17 @@ class AdminsService {
         // Fetch all admins without pagination
         const data = await AdminModel.find(query).exec();
         return { data };
+      }
+
+      // Add date range filter if provided
+      if (startDate || dueDate) {
+        query.createdAt = {};
+        if (startDate) {
+          query.createdAt.$gte = new Date(startDate); // Start date filter
+        }
+        if (dueDate) {
+          query.createdAt.$lte = new Date(dueDate); // End date filter
+        }
       }
 
       // Pagination logic

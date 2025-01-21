@@ -3,6 +3,9 @@ export interface QueryParamsPropsI {
   limit?: number;
   search?: string;
   status?: string;
+  subject?: string;
+  startDate?: string;
+  dueDate?: string;
 }
 
 export interface CreatePropsI {

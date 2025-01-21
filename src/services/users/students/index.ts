@@ -10,6 +10,9 @@ class StudentsService {
     limit,
     search,
     status,
+    class: classId,
+    startDate,
+    dueDate,
   }: QueryParamsPropsI): Promise<{
     data: IStudent[];
     meta?: TMeta;
@@ -29,6 +32,22 @@ class StudentsService {
       // Add status filter if provided
       if (status) {
         query.status = status;
+      }
+
+      // Add class filter if provided
+      if (classId && classId !== "all") {
+        query.class = classId;
+      }
+
+      // Add date range filter if provided
+      if (startDate || dueDate) {
+        query.createdAt = {};
+        if (startDate) {
+          query.createdAt.$gte = new Date(startDate); // Start date filter
+        }
+        if (dueDate) {
+          query.createdAt.$lte = new Date(dueDate); // End date filter
+        }
       }
 
       if (!page || !limit) {

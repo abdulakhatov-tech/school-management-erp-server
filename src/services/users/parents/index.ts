@@ -10,6 +10,8 @@ class ParentsService {
     limit,
     search,
     status,
+    startDate,
+    dueDate,
   }: QueryParamsPropsI): Promise<{ data: IParent[]; meta?: TMeta }> {
     try {
       // Build the query object
@@ -26,6 +28,17 @@ class ParentsService {
       // Add status filter if provided
       if (status) {
         query.status = status;
+      }
+
+      // Add date range filter if provided
+      if (startDate || dueDate) {
+        query.createdAt = {};
+        if (startDate) {
+          query.createdAt.$gte = new Date(startDate); // Start date filter
+        }
+        if (dueDate) {
+          query.createdAt.$lte = new Date(dueDate); // End date filter
+        }
       }
 
       if (!page || !limit) {
