@@ -213,6 +213,33 @@
     }
   },
 
+  "announcement": {
+    "errors": {
+      "failed_to_fetch_announcements": "Не удалось получить объявления!",
+      "failed_to_fetch_announcement": "Не удалось получить объявление!",
+      "failed_to_create_announcement": "Не удалось создать объявление!",
+      "failed_to_update_announcement": "Не удалось обновить!",
+      "failed_to_delete_announcement": "Не удалось удалить!",
+      "announcement_id_required": "ID объявления обязателен!",
+      "announcement_not_found": "Объявление не найдено!"
+    },
+    "success": {
+      "created": "Объявление успешно создано!",
+      "updated": "Объявление успешно обновлено!",
+      "deleted": "Объявление успешно удалено!"
+    },
+    "validation": {
+      "name": "Заголовок обязателен!",
+      "description": "Описание обязательно!",
+      "date": "Дата обязательна!",
+      "createdBy": "Создатель обязателен!",
+      "createdByModel": "Модель создателя обязательна!",
+      "invalid_createdByModel": "Неверная модель создателя!",
+      "status": "Статус обязателен!",
+      "invalid_status": "Недопустимый статус!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Файл успешно загружен.",

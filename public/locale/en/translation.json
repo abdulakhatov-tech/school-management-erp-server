@@ -213,6 +213,33 @@
     }
   },
 
+  "announcement": {
+    "errors": {
+      "failed_to_fetch_announcements": "Failed to fetch announcements!",
+      "failed_to_fetch_announcement": "Failed to fetch announcement!",
+      "failed_to_create_announcement": "Failed to create announcement!",
+      "failed_to_update_announcement": "Failed to update!",
+      "failed_to_delete_announcement": "Failed to delete!",
+      "announcement_id_required": "Announcement ID is required!",
+      "announcement_not_found": "Announcement not found!"
+    },
+    "success": {
+      "created": "Announcement created successfully!",
+      "updated": "Announcement updated successfully!",
+      "deleted": "Announcement deleted successfully!"
+    },
+    "validation": {
+      "name": "Title is required!",
+      "description": "Description is required!",
+      "date": "Date is required!",
+      "createdBy": "Created By is required!",
+      "createdByModel": "Created By Model is required!",
+      "invalid_createdByModel": "Invalid Created By Model!",
+      "status":"Status is required!",
+      "invalid_status": "Invalid status!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "File uploaded successfully",

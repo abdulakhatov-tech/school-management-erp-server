@@ -212,6 +212,33 @@
     }
   },
 
+  "announcement": {
+    "errors": {
+      "failed_to_fetch_announcements": "E'lonlarni olib bo'lmadi!",
+      "failed_to_fetch_announcement": "E'lonni olib bo'lmadi!",
+      "failed_to_create_announcement": "E'lonni yaratib bo'lmadi!",
+      "failed_to_update_announcement": "Yangilashda xatolik!",
+      "failed_to_delete_announcement": "O'chirishda xatolik!",
+      "announcement_id_required": "E'lon ID majburiy!",
+      "announcement_not_found": "E'lon topilmadi!"
+    },
+    "success": {
+      "created": "E'lon muvaffaqiyatli yaratildi!",
+      "updated": "E'lon muvaffaqiyatli yangilandi!",
+      "deleted": "E'lon muvaffaqiyatli o'chirildi!"
+    },
+    "validation": {
+      "name": "Sarlavha majburiy!",
+      "description": "Tavsif majburiy!",
+      "date": "Sana majburiy!",
+      "createdBy": "Yaratilgan shaxs majburiy!",
+      "createdByModel": "Yaratilgan shaxs modeli majburiy!",
+      "invalid_createdByModel": "Noto'g'ri yaratilgan model!",
+      "status": "Holat majburiy!",
+      "invalid_status": "Noto'g'ri holat!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Fayl muvaffaqiyatli yuklandi.",
