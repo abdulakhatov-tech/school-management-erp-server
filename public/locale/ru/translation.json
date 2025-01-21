@@ -240,6 +240,34 @@
     }
   },
 
+  "event": {
+    "errors": {
+      "failed_to_fetch_events": "Не удалось получить события!",
+      "failed_to_fetch_event": "Не удалось получить событие!",
+      "failed_to_create_event": "Не удалось создать событие!",
+      "failed_to_update_event": "Не удалось обновить событие!",
+      "failed_to_delete_event": "Не удалось удалить событие!",
+      "event_id_required": "Требуется ID события!",
+      "event_not_found": "Событие не найдено!"
+    },
+    "success": {
+      "created": "Событие успешно создано!",
+      "updated": "Событие успешно обновлено!",
+      "deleted": "Событие успешно удалено!"
+    },
+    "validation": {
+      "name": "Название обязательно!",
+      "description": "Описание обязательно!",
+      "startDate": "Дата начала обязательна!",
+      "endDate": "Дата окончания обязательна!",
+      "createdBy": "Создатель обязателен!",
+      "createdByModel": "Модель создателя обязательна!",
+      "invalid_createdByModel": "Недействительная модель создателя!",
+      "status": "Статус обязателен!",
+      "invalid_status": "Недействительный статус!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Файл успешно загружен.",

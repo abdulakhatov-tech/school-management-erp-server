@@ -4,9 +4,11 @@ export interface IEvent {
   _id: string;
   name: string;
   description: string;
-  startTime: Date;
-  endTime: Date;
-  class: Types.ObjectId;
+  startDate: Date;
+  endDate: Date;
+  class?: Types.ObjectId;
+  createdBy: Types.ObjectId;
+  status: "pending" | "approved" | "rejected" | "finished";
   createdAt: Date;
   updatedAt: Date;
 }

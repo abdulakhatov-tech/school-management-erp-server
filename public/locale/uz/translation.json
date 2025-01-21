@@ -239,6 +239,34 @@
     }
   },
 
+  "event": {
+    "errors": {
+      "failed_to_fetch_events": "Tadbirlarni yuklab bo‘lmadi!",
+      "failed_to_fetch_event": "Tadbirni yuklab bo‘lmadi!",
+      "failed_to_create_event": "Tadbirni yaratib bo‘lmadi!",
+      "failed_to_update_event": "Tadbirni yangilab bo‘lmadi!",
+      "failed_to_delete_event": "Tadbirni o‘chirib bo‘lmadi!",
+      "event_id_required": "Tadbir ID talab qilinadi!",
+      "event_not_found": "Tadbir topilmadi!"
+    },
+    "success": {
+      "created": "Tadbir muvaffaqiyatli yaratildi!",
+      "updated": "Tadbir muvaffaqiyatli yangilandi!",
+      "deleted": "Tadbir muvaffaqiyatli o‘chirildi!"
+    },
+    "validation": {
+      "name": "Nomi talab qilinadi!",
+      "description": "Tavsif talab qilinadi!",
+      "startDate": "Boshlanish sanasi talab qilinadi!",
+      "endDate": "Tugash sanasi talab qilinadi!",
+      "createdBy": "Yaratgan talab qilinadi!",
+      "createdByModel": "Yaratgan model talab qilinadi!",
+      "invalid_createdByModel": "Noto‘g‘ri yaratuvchi modeli!",
+      "status": "Holat talab qilinadi!",
+      "invalid_status": "Noto‘g‘ri holat!"
+    }
+  },
+
   "upload": {
     "success": {
       "successMessage": "Fayl muvaffaqiyatli yuklandi.",

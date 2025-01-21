@@ -25,8 +25,8 @@ class AnnouncementsService {
         query.$or = [{ name: { $regex: search, $options: "i" } }];
       }
 
-      // Add lesson filter if provided and not "all"
-      if (status && status !== "all") {
+      // Add lesson filter
+      if (status) {
         query.status = status;
       }
 

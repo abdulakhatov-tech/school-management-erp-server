@@ -53,7 +53,7 @@ export const createAnnouncement = async (
 
     res.status(200).json({
       success: true,
-      message: req.t("assignment.success.created"),
+      message: req.t("announcement.success.created"),
       data,
     });
   } catch (error) {

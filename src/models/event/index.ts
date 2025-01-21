@@ -11,17 +11,28 @@ const EventSchema = new Schema<IEvent>(
       type: String,
       required: true,
     },
-    startTime: {
+    startDate: {
       type: Date,
       required: true,
     },
-    endTime: {
+    endDate: {
       type: Date,
       required: true,
     },
     class: {
       type: Schema.Types.ObjectId,
       ref: "class",
+      default: null,
+    },
+    createdBy: {
+      type: Schema.Types.ObjectId,
+      required: true,
+      ref: "admin", // Dynamically reference either admin or teacher
+    },
+    status: {
+      type: String,
+      enum: ["pending", "approved", "rejected", "finished"],
+      default: "pending",
     },
   },
   {
@@ -29,9 +40,6 @@ const EventSchema = new Schema<IEvent>(
   }
 );
 
-const AnnouncementModel: Model<IEvent> = model<IEvent>(
-  "announcement",
-  EventSchema
-);
+const AnnouncementModel: Model<IEvent> = model<IEvent>("event", EventSchema);
 
 export default AnnouncementModel;
