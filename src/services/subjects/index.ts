@@ -67,7 +67,9 @@ class SubjectsService {
         throw new Error("subject.errors.subject_id_required");
       }
 
-      const data = await SubjectModel.findById(subjectId).exec();
+      const data = await SubjectModel.findById(subjectId)
+        .populate("teachers", "fullName")
+        .exec();
 
       if (!data) {
         throw new Error("subject.errors.subject_not_found");
