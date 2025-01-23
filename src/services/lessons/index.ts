@@ -12,6 +12,7 @@ class LessonsService {
     status,
     startDate,
     dueDate,
+    user,
   }: QueryParamsPropsI): Promise<{
     data: ILesson[];
     meta?: TMeta;
@@ -28,6 +29,10 @@ class LessonsService {
       // Add status filter if provided
       if (status) {
         query.status = status;
+      }
+
+      if (user?.role === "teacher") {
+        query.teacher = user._id;
       }
 
       // Add date range filter if provided

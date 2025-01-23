@@ -16,6 +16,7 @@ import {
   studentsRoutes,
   analyticsRoutes,
   assignmentsRoutes,
+  attendancesRoutes,
   announcementsRoutes,
 } from "./api";
 
@@ -32,6 +33,7 @@ router.use("/results", resultsRoutes);
 router.use("/subjects", subjectRoutes);
 router.use("/analytics", analyticsRoutes);
 router.use("/assignments", assignmentsRoutes);
+router.use("/attendances", attendancesRoutes);
 router.use("/announcements", announcementsRoutes);
 
 // Users

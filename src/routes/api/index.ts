@@ -8,6 +8,7 @@ export { default as resultsRoutes } from "./results";
 export { default as classesRoutes } from "./classes";
 export { default as subjectRoutes } from "./subjects";
 export { default as analyticsRoutes } from "./analytics";
+export { default as attendancesRoutes } from "./attendances";
 export { default as assignmentsRoutes } from "./assignments";
 export { default as announcementsRoutes } from "./announcements";
 
