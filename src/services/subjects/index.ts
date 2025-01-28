@@ -2,6 +2,7 @@ import { TMeta } from "../../interfaces/meta";
 import { CreatePropsI, QueryParamsPropsI } from "./interface";
 import { ISubject } from "../../interfaces/subject";
 import SubjectModel from "../../models/subject";
+import { TeacherModel } from "../../models/user";
 
 class SubjectsService {
   // Get all subjects with pagination, search, and status filtering

@@ -18,4 +18,5 @@ export interface CreatePropsI {
   address: string;
   profilePhoto: string;
   email?: string;
+  subject?: string;
 }

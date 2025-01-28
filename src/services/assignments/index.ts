@@ -2,6 +2,7 @@ import { CreatePropsI, QueryParamsPropsI } from "./interface";
 import { IAssignment } from "../../interfaces/assignment";
 import AssignmentModel from "../../models/assignment";
 import { TMeta } from "../../interfaces/meta";
+import LessonModel from "../../models/lesson";
 
 class AssignmentsService {
   // Get all assignments with pagination, search, and status filtering
@@ -108,6 +109,13 @@ class AssignmentsService {
       // Create assignment
       const data = await AssignmentModel.create(body);
 
+      if (body.lesson) {
+        await LessonModel.updateOne(
+          { _id: body.lesson },
+          { $push: { assignments: data._id } }
+        );
+      }
+
       return data;
     } catch (error) {
       throw error instanceof Error
@@ -124,6 +132,33 @@ class AssignmentsService {
     try {
       if (!assignmentId) {
         throw new Error("assignment.errors.assignment_id_required");
+      }
+
+      const existingAssignment = await AssignmentModel.findById(
+        assignmentId
+      ).exec();
+
+      if (!existingAssignment) {
+        throw new Error("exam.errors.exam_not_found");
+      }
+
+      // If the exam's lesson changes, update the lesson's assignments field
+      if (existingAssignment.lesson?.toString() !== body.lesson?.toString()) {
+        // Remove the exam from the old lesson's assignments array
+        if (existingAssignment.lesson) {
+          await LessonModel.updateOne(
+            { _id: existingAssignment.lesson },
+            { $pull: { assignments: assignmentId } }
+          );
+        }
+
+        // Add the exam to the new lesson's assignments array
+        if (body.lesson) {
+          await LessonModel.updateOne(
+            { _id: body.lesson },
+            { $push: { assignments: assignmentId } }
+          );
+        }
       }
 
       const updatedAssignment = await AssignmentModel.findByIdAndUpdate(
@@ -157,6 +192,12 @@ class AssignmentsService {
 
       if (!deletedAssignment) {
         throw new Error("assignment.errors.assignment_not_found");
+      }
+      if (deletedAssignment.lesson) {
+        await LessonModel.updateOne(
+          { _id: deletedAssignment.lesson },
+          { $pull: { exams: assignmentId } }
+        );
       }
     } catch (error) {
       throw error instanceof Error

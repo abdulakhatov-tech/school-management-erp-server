@@ -1,5 +1,6 @@
 import { TMeta } from "../../../interfaces/meta";
 import { ITeacher } from "../../../interfaces/user";
+import SubjectModel from "../../../models/subject";
 import { TeacherModel } from "../../../models/user";
 import { CreatePropsI, QueryParamsPropsI } from "./interface";
 
@@ -38,26 +39,31 @@ class TeachersService {
         query.subjects = { $in: [subject] };
       }
 
-            // Add date range filter if provided
-            if (startDate || dueDate) {
-              query.createdAt = {};
-              if (startDate) {
-                query.createdAt.$gte = new Date(startDate); // Start date filter
-              }
-              if (dueDate) {
-                query.createdAt.$lte = new Date(dueDate); // End date filter
-              }
-            }
+      // Add date range filter if provided
+      if (startDate || dueDate) {
+        query.createdAt = {};
+        if (startDate) {
+          query.createdAt.$gte = new Date(startDate); // Start date filter
+        }
+        if (dueDate) {
+          query.createdAt.$lte = new Date(dueDate); // End date filter
+        }
+      }
 
       if (!page || !limit) {
         // Fetch all teachers without pagination
-        const data = await TeacherModel.find(query).exec();
+        const data = await TeacherModel.find(query)
+          .populate("primaryClass", "name")
+          .populate("subjects", "name")
+          .exec();
         return { data };
       }
 
       // Pagination logic
       const skip = (page - 1) * limit;
       const data = await TeacherModel.find(query)
+        .populate("primaryClass", "name")
+        .populate("subjects", "name")
         .skip(skip)
         .limit(limit)
         .exec();
@@ -114,6 +120,14 @@ class TeachersService {
       // Create teacher
       const teacher = await TeacherModel.create(body);
 
+      await SubjectModel.findByIdAndUpdate(
+        body.subject, // The subject ID passed in the body
+        {
+          $push: { teachers: teacher._id }, // Add the new teacher ID to the teachers field
+        },
+        { new: true }
+      );
+
       return teacher;
     } catch (error) {
       throw error instanceof Error
@@ -142,6 +156,25 @@ class TeachersService {
         throw new Error("teacher.errors.teacher_not_found");
       }
 
+      if (body.subject) {
+        // Remove teacher from previous subject (if any)
+        await SubjectModel.updateMany(
+          { teachers: teacherId },
+          {
+            $pull: { teachers: teacherId }, // Remove teacher ID from previous subjects
+          }
+        );
+
+        // Add teacher to the new subject
+        await SubjectModel.findByIdAndUpdate(
+          body.subject, // The new subject ID
+          {
+            $push: { teachers: teacherId }, // Add the teacher ID to the new subject
+          },
+          { new: true }
+        );
+      }
+
       return updatedteacher;
     } catch (error) {
       throw error instanceof Error
@@ -164,6 +197,13 @@ class TeachersService {
       if (!deletedteacher) {
         throw new Error("teacher.errors.teacher_not_found");
       }
+
+      await SubjectModel.updateMany(
+        { teachers: teacherId },
+        {
+          $pull: { teachers: teacherId }, // Remove teacher ID from subjects
+        }
+      );
     } catch (error) {
       throw error instanceof Error
         ? error

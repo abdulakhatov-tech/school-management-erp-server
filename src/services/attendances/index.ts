@@ -3,6 +3,8 @@ import { IAttendance } from "../../interfaces/attendance";
 import { TMeta } from "../../interfaces/meta";
 import AttendanceModel from "../../models/attendance";
 import { CreatePropsI, QueryParamsPropsI } from "./interface";
+import { StudentModel } from "../../models/user";
+import LessonModel from "../../models/lesson";
 
 class AttendancesService {
   // Get all attendances with pagination, search, and status filtering
@@ -146,6 +148,33 @@ class AttendancesService {
 
       // Create attendance
       const data = await AttendanceModel.insertMany(mappedBody);
+
+      const attendanceIds = data.map((item) => item._id); // Extract created attendance IDs
+
+      await Promise.all(
+        mappedBody.map(async (item, index) => {
+          await StudentModel.findByIdAndUpdate(
+            item.student,
+            {
+              $push: { attendances: attendanceIds[index] }, // Push the corresponding attendance ID
+            },
+            { new: true } // Return the updated document
+          );
+        })
+      );
+
+      // Update Lesson's attendances field
+      await Promise.all(
+        mappedBody.map(async (item, index) => {
+          await LessonModel.findByIdAndUpdate(
+            item.lesson,
+            {
+              $push: { attendances: attendanceIds[index] }, // Push the corresponding attendance ID
+            },
+            { new: true }
+          );
+        })
+      );
 
       return data.map((item) => item.toObject<IAttendance>());
     } catch (error) {

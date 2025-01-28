@@ -1,4 +1,5 @@
 import { model, Model, Schema } from "mongoose";
+
 import { IAdmin } from "../../../interfaces/user";
 import { AdminStatusEnum, UserGenderEnum } from "../../../interfaces/status";
 

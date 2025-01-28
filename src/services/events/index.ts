@@ -12,6 +12,7 @@ class EventsService {
     status,
     startDate,
     dueDate,
+    date,
   }: QueryParamsPropsI): Promise<{
     data: IEvent[];
     meta?: TMeta;
@@ -39,6 +40,12 @@ class EventsService {
         if (dueDate) {
           query.createdAt.$lte = new Date(dueDate); // End date filter
         }
+      }
+
+      if (date) {
+        query.createdAt = {
+          $lte: new Date(date),
+        };
       }
 
       if (!page || !limit) {

@@ -5,10 +5,7 @@ export interface QueryParamsPropsI {
   status?: string;
   startDate?: string;
   dueDate?: string;
-  user?: {
-    _id: string;
-    role: "admin" | "super-admin" | "teacher";
-  };
+  class?: string;
 }
 
 export interface CreatePropsI {

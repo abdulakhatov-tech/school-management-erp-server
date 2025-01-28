@@ -5,6 +5,7 @@ export interface QueryParamsPropsI {
   status?: string;
   startDate?: string;
   dueDate?: string;
+  date?: string
 }
 
 export interface CreatePropsI {

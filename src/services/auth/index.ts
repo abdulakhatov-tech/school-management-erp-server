@@ -42,7 +42,19 @@ class AuthService {
 
   private async findUserByUsername(username: string): Promise<TUser> {
     for (const model of this.allUserModels()) {
-      const user = await (model as Model<TUser>).findOne({ username });
+      let query = (model as Model<TUser>).findOne({ username });
+
+      // If the model is ParentModel, populate the children field
+      if (model === ParentModel) {
+        query = query.populate({
+          path: "children",
+          populate: {
+            path: "class", // Populate the class for each student
+          },
+        });
+      }
+
+      const user = await query;
 
       if (user) {
         return user;

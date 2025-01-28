@@ -6,6 +6,8 @@ import {
   getLessonById,
   updateLessonById,
   deleteLessonById,
+  getClassLessons,
+  getTeacherLessons
 } from "../../../controllers/lessons";
 
 import { verifyRoles } from "../../../middlewares/verifyRole";
@@ -42,5 +44,11 @@ router.delete(
   verifyRoles("admin", "super-admin", "teacher"),
   deleteLessonById
 );
+
+// GET: get all lesson by class id
+router.get("/class/:classId", verifyToken, getClassLessons);
+
+// GET: get all lesson by teacher id
+router.get("/teacher/:teacherId", verifyToken, getTeacherLessons);
 
 export default router;

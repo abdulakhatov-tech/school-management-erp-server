@@ -21,22 +21,41 @@ export const getAllLessons = async (
   }
 };
 
-export const getGroupLessons = async (
-  req: Request<{ groupId: string }>,
+export const getClassLessons = async (
+  req: Request<{ classId: string }>,
   res: Response,
   next: NextFunction
 ) => {
-  // try {
-  //   const { groupId } = req.params;
-  //   const data = await LessonsService.getByGroupId(groupId);
-  //   res.status(200).json({
-  //     success: true,
-  //     message: "ok",
-  //     data,
-  //   });
-  // } catch (error) {
-  //   next(error);
-  // }
+  try {
+    const { classId } = req.params;
+    const data = await LessonsService.getByClassId(classId);
+    res.status(200).json({
+      success: true,
+      message: "ok",
+      data,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getTeacherLessons = async (
+  req: Request<{ teacherId: string }>,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const query = req.query
+    const { teacherId } = req.params;
+    const data = await LessonsService.getByTeacherId(teacherId, query);
+    res.status(200).json({
+      success: true,
+      message: "ok",
+      data,
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 export const getLessonById = async (

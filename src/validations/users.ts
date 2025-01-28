@@ -36,6 +36,7 @@ export const validateCreateAdmin = (data: any) => {
     status: z
       .string({ required_error: "users.validation.status" })
       .min(1, { message: "users.validation.status" }),
+    bio: z.string().optional(),
   });
 
   return schema.parseAsync(data);
@@ -77,11 +78,22 @@ export const validateCreateTeacher = (data: any) => {
     status: z
       .string({ required_error: "users.validation.status" })
       .min(1, { message: "users.validation.status" }),
-    // subjects: z
-    //   .array(z.string(), {
-    //     required_error: "users.validation.subjects",
-    //   })
-    //   .min(1, { message: "users.validation.subjects" }),
+    bio: z.string().optional(),
+    subjects: z
+      .array(z.string(), {
+        required_error: "users.validation.subjects",
+      })
+      .min(1, { message: "users.validation.subjects" }),
+    primaryClass: z
+      .string({
+        required_error: "users.validation.primaryClass",
+      })
+      .min(1, {
+        message: "users.validation.primaryClass",
+      }),
+    assignedClasses: z.array(z.string(), {
+      required_error: "users.validation.assignedClasses",
+    }),
   });
 
   return schema.parseAsync(data);
@@ -128,6 +140,7 @@ export const validateCreateStudent = (data: any) => {
         required_error: "users.validation.class",
       })
       .min(1, { message: "users.validation.class" }),
+    bio: z.string().optional(),
   });
 
   return schema.parseAsync(data);

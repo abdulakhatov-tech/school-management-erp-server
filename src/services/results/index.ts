@@ -2,6 +2,9 @@ import { TMeta } from "../../interfaces/meta";
 import ResultModel from "../../models/result";
 import { IResult } from "../../interfaces/result";
 import { CreatePropsI, QueryParamsPropsI } from "./interface";
+import { StudentModel } from "../../models/user";
+import AssignmentModel from "../../models/assignment";
+import ExamModel from "../../models/exam";
 
 class ResultsService {
   // Get all results with pagination, search, and status filtering
@@ -124,6 +127,27 @@ class ResultsService {
       // Create result
       const data = await ResultModel.create(body);
 
+      if (body.assignment) {
+        await AssignmentModel.updateOne(
+          { _id: body.assignment },
+          { $push: { results: data._id } }
+        );
+      }
+
+      if (body.exam) {
+        await ExamModel.updateOne(
+          { _id: body.exam },
+          { $push: { results: data._id } }
+        );
+      }
+
+      if (body.student) {
+        await StudentModel.updateOne(
+          { _id: body.student },
+          { $push: { results: data._id } }
+        );
+      }
+
       return data;
     } catch (error) {
       throw error instanceof Error
@@ -140,6 +164,65 @@ class ResultsService {
     try {
       if (!resultId) {
         throw new Error("result.errors.result_id_required");
+      }
+
+      // Find the existing result
+      const existingResult = await ResultModel.findById(resultId).exec();
+
+      if (!existingResult) {
+        throw new Error("result.errors.result_not_found");
+      }
+
+      if (existingResult.exam?.toString() !== body.exam?.toString()) {
+        // Remove result from the old exam's results array
+        if (existingResult.exam) {
+          await ExamModel.updateOne(
+            { _id: existingResult.exam },
+            { $pull: { results: resultId } }
+          );
+        }
+
+        // Add result to the new exam's results array
+        if (body.exam) {
+          await ExamModel.updateOne(
+            { _id: body.exam },
+            { $push: { results: resultId } }
+          );
+        }
+      }
+
+      if (
+        existingResult.assignment?.toString() !== body.assignment?.toString()
+      ) {
+        // Remove result from the old assignment's results array
+        if (existingResult.assignment) {
+          await AssignmentModel.updateOne(
+            { _id: existingResult.assignment },
+            { $pull: { results: resultId } }
+          );
+        }
+
+        // Add result to the new assignment's results array
+        if (body.assignment) {
+          await AssignmentModel.updateOne(
+            { _id: body.assignment },
+            { $push: { results: resultId } }
+          );
+        }
+      }
+
+      if (existingResult.student.toString() !== body.student.toString()) {
+        // Remove result from the old student's results array
+        await StudentModel.updateOne(
+          { _id: existingResult.student },
+          { $pull: { results: resultId } }
+        );
+
+        // Add result to the new student's results array
+        await StudentModel.updateOne(
+          { _id: body.student },
+          { $push: { results: resultId } }
+        );
       }
 
       const updatedResult = await ResultModel.findByIdAndUpdate(
@@ -173,6 +256,27 @@ class ResultsService {
 
       if (!deletedResult) {
         throw new Error("result.errors.result_not_found");
+      }
+
+      if (deletedResult.exam) {
+        await ExamModel.updateOne(
+          { _id: deletedResult.exam },
+          { $pull: { results: resultId } }
+        );
+      }
+
+      if (deletedResult.assignment) {
+        await AssignmentModel.updateOne(
+          { _id: deletedResult.assignment },
+          { $pull: { results: resultId } }
+        );
+      }
+
+      if (deletedResult.student) {
+        await StudentModel.updateOne(
+          { _id: deletedResult.student },
+          { $pull: { results: resultId } }
+        );
       }
     } catch (error) {
       throw error instanceof Error

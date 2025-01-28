@@ -2,6 +2,7 @@ import ExamModel from "../../models/exam";
 import { IExam } from "../../interfaces/exam";
 import { TMeta } from "../../interfaces/meta";
 import { CreatePropsI, QueryParamsPropsI } from "./interface";
+import LessonModel from "../../models/lesson";
 
 class ExamsService {
   // Get all exams with pagination, search, and status filtering
@@ -98,6 +99,13 @@ class ExamsService {
       // Create exam
       const data = await ExamModel.create(body);
 
+      if (body.lesson) {
+        await LessonModel.updateOne(
+          { _id: body.lesson },
+          { $push: { exams: data._id } }
+        );
+      }
+
       return data;
     } catch (error) {
       throw error instanceof Error
@@ -111,6 +119,31 @@ class ExamsService {
     try {
       if (!examId) {
         throw new Error("exam.errors.exam_id_required");
+      }
+
+      const existingExam = await ExamModel.findById(examId).exec();
+
+      if (!existingExam) {
+        throw new Error("exam.errors.exam_not_found");
+      }
+
+      // If the exam's lesson changes, update the lesson's exams field
+      if (existingExam.lesson?.toString() !== body.lesson?.toString()) {
+        // Remove the exam from the old lesson's exams array
+        if (existingExam.lesson) {
+          await LessonModel.updateOne(
+            { _id: existingExam.lesson },
+            { $pull: { exams: examId } }
+          );
+        }
+
+        // Add the exam to the new lesson's exams array
+        if (body.lesson) {
+          await LessonModel.updateOne(
+            { _id: body.lesson },
+            { $push: { exams: examId } }
+          );
+        }
       }
 
       const updatedExam = await ExamModel.findByIdAndUpdate(
@@ -142,6 +175,13 @@ class ExamsService {
 
       if (!deletedExam) {
         throw new Error("exam.errors.exam_not_found");
+      }
+
+      if (deletedExam.lesson) {
+        await LessonModel.updateOne(
+          { _id: deletedExam.lesson },
+          { $pull: { exams: examId } }
+        );
       }
     } catch (error) {
       throw error instanceof Error

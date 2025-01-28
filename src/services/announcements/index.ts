@@ -12,6 +12,8 @@ class AnnouncementsService {
     status,
     startDate,
     dueDate,
+    date,
+    class: ClassN,
   }: QueryParamsPropsI): Promise<{
     data: IAnnouncement[];
     meta?: TMeta;
@@ -30,6 +32,11 @@ class AnnouncementsService {
         query.status = status;
       }
 
+      if (ClassN && ClassN !== "all") {
+        console.log(ClassN);
+        query.class = ClassN;
+      }
+
       // Add date range filter if provided
       if (startDate || dueDate) {
         query.createdAt = {};
@@ -39,6 +46,12 @@ class AnnouncementsService {
         if (dueDate) {
           query.createdAt.$lte = new Date(dueDate); // End date filter
         }
+      }
+
+      if (date) {
+        query.createdAt = {
+          $lte: new Date(date),
+        };
       }
 
       if (!page || !limit) {

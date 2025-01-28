@@ -1,4 +1,5 @@
 import mongoose, { model, Model, Schema } from "mongoose";
+
 import { ITeacher } from "../../../interfaces/user";
 import { TeacherStatusEnum, UserGenderEnum } from "../../../interfaces/status";
 

@@ -1,5 +1,6 @@
 import { TMeta } from "../../../interfaces/meta";
 import { IStudent } from "../../../interfaces/user";
+import ClassModel from "../../../models/class";
 import { StudentModel } from "../../../models/user";
 import { CreatePropsI, QueryParamsPropsI } from "./interface";
 
@@ -54,6 +55,7 @@ class StudentsService {
         // Fetch all students without pagination
         const data = await StudentModel.find(query)
           .populate("parent", "fullName phoneNumber")
+          .populate("class", "name")
           .exec();
         return { data };
       }
@@ -62,6 +64,7 @@ class StudentsService {
       const skip = (page - 1) * limit;
       const data = await StudentModel.find(query)
         .populate("parent", "fullName phoneNumber")
+        .populate("class", "name")
         .skip(skip)
         .limit(limit)
         .exec();
@@ -89,7 +92,9 @@ class StudentsService {
         throw new Error("student.errors.student_id_required");
       }
 
-      const student = await StudentModel.findById(studentId).exec();
+      const student = await StudentModel.findById(studentId)
+        .populate("class", "name")
+        .exec();
 
       if (!student) {
         throw new Error("student.errors.student_not_found");
@@ -118,6 +123,14 @@ class StudentsService {
       // Create student
       const student = await StudentModel.create(body);
 
+      if (body.class) {
+        await ClassModel.findByIdAndUpdate(
+          body.class,
+          { $push: { students: student._id } },
+          { new: true }
+        ).exec();
+      }
+
       return student;
     } catch (error) {
       throw error instanceof Error
@@ -134,6 +147,31 @@ class StudentsService {
     try {
       if (!studentId) {
         throw new Error("student.errors.student_id_required");
+      }
+
+      const existingStudent = await StudentModel.findById(studentId).exec();
+
+      if (!existingStudent) {
+        throw new Error("student.errors.student_not_found");
+      }
+
+      // Update the class's students if the class has changed
+      if (body.class && body.class !== String(existingStudent.class)) {
+        // Remove the student from the previous class
+        if (existingStudent.class) {
+          await ClassModel.findByIdAndUpdate(
+            existingStudent.class,
+            { $pull: { students: studentId } },
+            { new: true }
+          ).exec();
+        }
+
+        // Add the student to the new class
+        await ClassModel.findByIdAndUpdate(
+          body.class,
+          { $push: { students: studentId } },
+          { new: true }
+        ).exec();
       }
 
       const updatedStudent = await StudentModel.findByIdAndUpdate(
@@ -159,6 +197,22 @@ class StudentsService {
     try {
       if (!studentId) {
         throw new Error("student.errors.student_id_required");
+      }
+
+      // Find the student
+      const student = await StudentModel.findById(studentId).exec();
+
+      if (!student) {
+        throw new Error("student.errors.student_not_found");
+      }
+
+      // Remove the student from the class
+      if (student.class) {
+        await ClassModel.findByIdAndUpdate(
+          student.class,
+          { $pull: { students: studentId } },
+          { new: true }
+        ).exec();
       }
 
       const deletedStudent = await StudentModel.findByIdAndDelete(
