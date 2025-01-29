@@ -72,6 +72,7 @@ class ClassesService {
       const data = await ClassModel.findById(classId)
         .populate("teacher", "fullName")
         .populate("room", "name")
+        .populate("students", "fullName")
         .exec();
 
       if (!data) {
