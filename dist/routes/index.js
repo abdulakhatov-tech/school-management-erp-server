@@ -1,0 +1,24 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const api_1 = require("./api");
+const router = (0, express_1.Router)();
+router.use("/auth", api_1.authRoutes);
+router.use("/rooms", api_1.roomRoutes);
+router.use("/exams", api_1.examsRoutes);
+router.use("/events", api_1.eventsRoutes);
+router.use("/upload", api_1.uploadRoutes);
+router.use("/classes", api_1.classesRoutes);
+router.use("/lessons", api_1.lessonsRoutes);
+router.use("/results", api_1.resultsRoutes);
+router.use("/subjects", api_1.subjectRoutes);
+router.use("/analytics", api_1.analyticsRoutes);
+router.use("/assignments", api_1.assignmentsRoutes);
+router.use("/attendances", api_1.attendancesRoutes);
+router.use("/announcements", api_1.announcementsRoutes);
+// Users
+router.use("/admins", api_1.adminsRoutes);
+router.use("/teachers", api_1.teachersRoutes);
+router.use("/students", api_1.studentsRoutes);
+router.use("/parents", api_1.parentsRoutes);
+exports.default = router;
